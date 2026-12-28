@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert Section Settings
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   1.4.0
  *
  * @author  Algoritmika Ltd.
@@ -52,7 +52,7 @@ class Alg_WC_PGBC_Settings_Convert extends Alg_WC_PGBC_Settings_Section {
 	/**
 	 * get_settings.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   1.4.0
 	 *
 	 * @todo    (desc) Currency symbol: "... this is optional..."
@@ -78,7 +78,7 @@ class Alg_WC_PGBC_Settings_Convert extends Alg_WC_PGBC_Settings_Section {
 			array(
 				'title'    => __( 'Convert currency', 'payment-gateways-by-currency-for-woocommerce' ),
 				'desc'     => '<strong>' . __( 'Enable section', 'payment-gateways-by-currency-for-woocommerce' ) . '</strong>',
-				'desc_tip' => __( 'Convert cart currencies and prices by the currency exchange rates.', 'payment-gateways-by-currency-for-woocommerce' ),
+				'desc_tip' => __( 'The cart is converted to the currency of the selected payment gateway, by the rates below.', 'payment-gateways-by-currency-for-woocommerce' ),
 				'id'       => 'alg_wc_pgbc_convert_currency_enabled',
 				'default'  => 'no',
 				'type'     => 'checkbox',
@@ -96,7 +96,7 @@ class Alg_WC_PGBC_Settings_Convert extends Alg_WC_PGBC_Settings_Section {
 		alg_wc_pgbc()->core->convert->get_gateway_currencies( true );
 		foreach ( $gateways as $key => $gateway ) {
 			$gateways_currency = alg_wc_pgbc()->core->convert->get_gateway_currency( $key );
-			$gateways_settings = array_merge( $gateways_settings, array(
+			$gateways_settings = array_merge( $gateways_settings, apply_filters( 'alg_wc_pgbc_convert_gateway_settings', array(
 				array(
 					'title'    => ( ! empty( $gateway->method_title ) ? $gateway->method_title : ( ! empty( $gateway->title ) ? $gateway->title : $key ) ),
 					'desc'     => ( ! in_array( $key, array( 'bacs', 'cheque', 'paypal', 'cod', 'ppcp-gateway' ) ) ? apply_filters( 'alg_wc_pgbc_settings', $this->get_pro_desc() ) : '' ),
@@ -116,7 +116,10 @@ class Alg_WC_PGBC_Settings_Convert extends Alg_WC_PGBC_Settings_Section {
 				),
 				array(
 					'title'    => __( 'Conversion rate', 'payment-gateways-by-currency-for-woocommerce' ),
-					'desc_tip' => ( false !== $gateways_currency ? get_option( 'woocommerce_currency' ) . $gateways_currency : '' ),
+					'desc_tip' => ( false !== $gateways_currency ?
+						/* translators: %1$s: shop currency code. %2$s: currency code of the payment gateway. */
+						sprintf( __( 'How much is 1 %1$s in %2$s. Without a rate, customers pay in %1$s.', 'payment-gateways-by-currency-for-woocommerce' ),
+							get_option( 'woocommerce_currency' ), $gateways_currency ) : '' ),
 					'id'       => "alg_wc_pgbc_convert_rate[{$key}]",
 					'default'  => '',
 					'type'     => ( 'no' === get_option( 'alg_wc_pgbc_convert_currency_rate_type_text', 'no' ) ? 'number' : 'text' ),
@@ -147,6 +150,7 @@ class Alg_WC_PGBC_Settings_Convert extends Alg_WC_PGBC_Settings_Section {
 					'custom_attributes' => ( ! in_array( $key, array( 'bacs', 'cheque', 'paypal', 'cod', 'ppcp-gateway' ) ) ?
 						apply_filters( 'alg_wc_pgbc_settings', array( 'readonly' => 'readonly' ) ) : array( 'min' => 0 ) ),
 				),
+			), $key ), array(
 				array(
 					'type'     => 'sectionend',
 					'id'       => 'alg_wc_pgbc_convert_currency_' . $key,

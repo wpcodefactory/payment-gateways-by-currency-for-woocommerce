@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert - Info Backend Class
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   3.0.0
  *
  * @author  Algoritmika Ltd.
@@ -17,7 +17,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 	/**
 	 * Constructor.
 	 *
-	 * @version 3.9.0
+	 * @version 4.2.0
 	 * @since   3.0.0
 	 */
 	function __construct() {
@@ -47,6 +47,9 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 				if ( 'yes' === get_option( 'alg_wc_pgbc_convert_currency_admin_orders_list_total', 'no' ) ) {
 					add_filter( 'manage_edit-shop_order_columns',        array( $this, 'add_orders_list_column_total' ) );
 					add_action( 'manage_shop_order_posts_custom_column', array( $this, 'render_orders_list_column_total' ), 10, 2 );
+					// High-Performance Order Storage (HPOS)
+					add_filter( 'manage_woocommerce_page_wc-orders_columns',       array( $this, 'add_orders_list_column_total' ) );
+					add_action( 'manage_woocommerce_page_wc-orders_custom_column', array( $this, 'render_orders_list_column_total' ), 10, 2 );
 				}
 
 				// Number of decimals in admin
@@ -63,7 +66,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 	/**
 	 * convert_currency_decimals.
 	 *
-	 * @version 3.9.0
+	 * @version 4.2.0
 	 * @since   3.9.0
 	 *
 	 * @todo    (dev) `wc_get_order()`: `get_the_ID()`?
@@ -73,7 +76,8 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 
 		// Get order
 		remove_filter( 'wc_get_price_decimals', array( $this, 'convert_currency_decimals' ), PHP_INT_MAX );
-		$order = wc_get_order();
+		global $theorder;
+		$order = ( is_a( $theorder, 'WC_Order' ) ? $theorder : wc_get_order() );
 		add_filter( 'wc_get_price_decimals', array( $this, 'convert_currency_decimals' ), PHP_INT_MAX );
 
 		// Gateway currency num decimals
@@ -102,7 +106,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 	/**
 	 * render_orders_list_column_total.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   3.7.0
 	 *
 	 * @todo    (dev) override the standard "Total" column instead?
@@ -115,14 +119,24 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 			! empty( $data['convert_price_rate'] ) &&
 			isset( $data['shop_currency'] )
 		) {
-			echo wp_kses_post( wc_price( ( $order->get_total() / $data['convert_price_rate'] ), array( 'currency' => $data['shop_currency'] ) ) );
+			echo wp_kses_post( $this->get_original_total_html( $order, $data ) );
 		}
+	}
+
+	/**
+	 * get_original_total_html.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function get_original_total_html( $order, $data ) {
+		return wc_price( alg_wc_pgbc()->core->convert->original->get_order_total( $order, $data ), array( 'currency' => $data['shop_currency'] ) );
 	}
 
 	/**
 	 * get_formatted_order_total.
 	 *
-	 * @version 3.7.0
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (feature) add more placeholders?
@@ -136,7 +150,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 			'%currency_symbol%'      => get_woocommerce_currency_symbol( $order->get_currency() ),
 			'%convert_price_rate%'   => ( $data && isset( $data['convert_price_rate'] ) ? $data['convert_price_rate'] : '' ),
 			'%order_total_original%' => ( $data && ! empty( $data['convert_price_rate'] ) && isset( $data['shop_currency'] ) ?
-				wc_price( ( $order->get_total() / $data['convert_price_rate'] ), array( 'currency' => $data['shop_currency'] ) ) : $formatted_total ),
+				$this->get_original_total_html( $order, $data ) : $formatted_total ),
 		);
 		return str_replace( array_keys( $placeholders ), $placeholders, $template );
 	}
@@ -163,7 +177,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 	/**
 	 * recalculate_order_action.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (dev) `alg_wc_pgbc_convert_order_id`: notice
@@ -176,9 +190,10 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 				wp_die( esc_html__( 'Nonce verification failed. Please try again.', 'payment-gateways-by-currency-for-woocommerce' ) );
 			}
 			if ( current_user_can( 'manage_woocommerce' ) && ( $order_id = intval( $_GET['alg_wc_pgbc_recalculate_order_id'] ) ) && ( $order = wc_get_order( $order_id ) ) ) {
+				$result = ( alg_wc_pgbc()->core->convert->prices->can_recalculate_order( $order ) ? 'recalculated' : 'same_rate' );
 				alg_wc_pgbc()->core->convert->prices->recalculate_order( $order );
+				set_transient( 'alg_wc_pgbc_order_recalculated', $result, 60 );
 			}
-			set_transient( 'alg_wc_pgbc_order_recalculated', true, 60 );
 			wp_safe_redirect( remove_query_arg( array( 'alg_wc_pgbc_recalculate_order_id', '_wpnonce_alg_wc_pgbc' ) ) );
 			exit;
 		}
@@ -188,9 +203,9 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 				wp_die( esc_html__( 'Nonce verification failed. Please try again.', 'payment-gateways-by-currency-for-woocommerce' ) );
 			}
 			if ( current_user_can( 'manage_woocommerce' ) && ( $order_id = intval( $_GET['alg_wc_pgbc_convert_order_id'] ) ) && ( $order = wc_get_order( $order_id ) ) ) {
-				alg_wc_pgbc()->core->convert->prices->convert_order( $order );
+				$result = ( alg_wc_pgbc()->core->convert->prices->convert_order( $order ) ? 'converted' : 'no_rate' );
+				set_transient( 'alg_wc_pgbc_order_recalculated', $result, 60 );
 			}
-			set_transient( 'alg_wc_pgbc_order_recalculated', true, 60 );
 			wp_safe_redirect( remove_query_arg( array( 'alg_wc_pgbc_convert_order_id', '_wpnonce_alg_wc_pgbc' ) ) );
 			exit;
 		}
@@ -200,32 +215,44 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 	/**
 	 * order_recalculated_notice.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 */
 	function order_recalculated_notice() {
-		if ( get_transient( 'alg_wc_pgbc_order_recalculated' ) ) {
+		if ( ( $result = get_transient( 'alg_wc_pgbc_order_recalculated' ) ) ) {
 			delete_transient( 'alg_wc_pgbc_order_recalculated' );
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Order recalculated.', 'payment-gateways-by-currency-for-woocommerce' ) . '</p></div>';
+			$messages = array(
+				'recalculated' => __( 'Order recalculated.', 'payment-gateways-by-currency-for-woocommerce' ),
+				'converted'    => __( 'Order converted.', 'payment-gateways-by-currency-for-woocommerce' ),
+				'same_rate'    => __( 'Order was not changed: its rate is the current one, or the payment gateway has other settings now.', 'payment-gateways-by-currency-for-woocommerce' ),
+				'no_rate'      => __( 'Order was not changed: there is no conversion rate for its payment gateway.', 'payment-gateways-by-currency-for-woocommerce' ),
+			);
+			$result = ( isset( $messages[ $result ] ) ? $result : 'recalculated' );
+			echo '<div class="notice notice-' . ( in_array( $result, array( 'recalculated', 'converted' ), true ) ? 'success' : 'warning' ) . ' is-dismissible"><p>' .
+				esc_html( $messages[ $result ] ) . '</p></div>';
 		}
 	}
 
 	/**
 	 * add_order_pgbc_data_meta_box.
 	 *
-	 * @version 3.6.0
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (dev) rethink `alg_wc_pgbc_convert_currency_order_meta_box_convert`
 	 */
 	function add_order_pgbc_data_meta_box( $post_type, $post ) {
-		$data = alg_wc_pgbc()->core->convert->get_order_data( wc_get_order( $post->ID ) );
+		$screen = ( function_exists( 'wc_get_page_screen_id' ) ? wc_get_page_screen_id( 'shop-order' ) : 'shop_order' );
+		if ( ! in_array( $post_type, array( 'shop_order', $screen ), true ) || ! ( $order = $this->get_order( $post ) ) ) {
+			return;
+		}
+		$data = alg_wc_pgbc()->core->convert->get_order_data( $order );
 		if ( ! empty( $data['convert_price_rate'] ) || 'yes' === get_option( 'alg_wc_pgbc_convert_currency_order_meta_box_convert', 'no' ) ) {
 			add_meta_box(
 				'alg-wc-pgbc-meta-box',
 				__( 'Currency Conversion', 'payment-gateways-by-currency-for-woocommerce' ),
 				array( $this, 'create_order_pgbc_data_meta_box' ),
-				'shop_order',
+				$post_type,
 				'side',
 				'default',
 				$data
@@ -234,9 +261,23 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 	}
 
 	/**
+	 * get_order.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @param   WP_Post|WC_Order $post Order, if orders are not saved as posts.
+	 * @return  WC_Order|false
+	 */
+	function get_order( $post ) {
+		$order = ( is_a( $post, 'WC_Order' ) ? $post : ( isset( $post->ID ) ? wc_get_order( $post->ID ) : false ) );
+		return ( is_a( $order, 'WC_Order' ) ? $order : false );
+	}
+
+	/**
 	 * create_order_pgbc_data_meta_box.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (dev) `alg_wc_pgbc_convert_currency_order_meta_box_convert`: `( empty( $data['convert_price_gateway'] ) || $data['convert_price_gateway'] != $order->get_payment_method() ) &&`
@@ -248,7 +289,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 
 		$html  = '';
 		$data  = $callback_args['args'];
-		$order = wc_get_order( $post->ID );
+		$order = $this->get_order( $post );
 
 		if ( ! empty( $data['convert_price_rate'] ) ) {
 
@@ -261,13 +302,13 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 			$used_rate = sprintf( __( 'Used %s rate', 'payment-gateways-by-currency-for-woocommerce' ), esc_html( $pair ) );
 			$html     .= '<tr>' .
 					'<th>' . $used_rate . '</th>' .
-					'<td>' . '<code>' . esc_html( $data['convert_price_rate'] ) . '</code>' . '<td>' .
+					'<td>' . '<code>' . esc_html( $data['convert_price_rate'] ) . '</code>' . '</td>' .
 				'</tr>';
 
 			if ( isset( $data['shop_currency'] ) ) {
 				$html .= '<tr>' .
 						'<th>' . esc_html__( 'Original total', 'payment-gateways-by-currency-for-woocommerce' ) . '</th>' .
-						'<td>' . '<code>' . wp_kses_post( wc_price( ( $order->get_total() / $data['convert_price_rate'] ), array( 'currency' => $data['shop_currency'] ) ) ) . '</code>' . '<td>' .
+						'<td>' . '<code>' . wp_kses_post( $this->get_original_total_html( $order, $data ) ) . '</code>' . '</td>' .
 					'</tr>';
 			}
 
@@ -291,7 +332,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 						$convert_label = sprintf( __( 'Convert %s', 'payment-gateways-by-currency-for-woocommerce' ), esc_html( $label ) );
 						$html         .= '<tr>' .
 							'<th>' . $convert_label . '</th>' .
-							'<td>' . ( true === $value ? esc_html__( 'Yes', 'payment-gateways-by-currency-for-woocommerce' ) : esc_html__( 'No', 'payment-gateways-by-currency-for-woocommerce' ) ) . '<td>' .
+							'<td>' . ( true === $value ? esc_html__( 'Yes', 'payment-gateways-by-currency-for-woocommerce' ) : esc_html__( 'No', 'payment-gateways-by-currency-for-woocommerce' ) ) . '</td>' .
 						'</tr>';
 					}
 				}
@@ -302,7 +343,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 			$html        .= '<tr>' .
 					'<th>' . $current_rate . '</th>' .
 					'<td>' . '<code>' . esc_html( ( isset( $data['convert_price_gateway'] ) && false !== ( $rate = alg_wc_pgbc()->core->convert->rates->get_gateway_rate( $data['convert_price_gateway'] ) ) ?
-						$rate : __( 'N/A', 'payment-gateways-by-currency-for-woocommerce' ) ) ) . '</code>' . '<td>' .
+						$rate : __( 'N/A', 'payment-gateways-by-currency-for-woocommerce' ) ) ) . '</code>' . '</td>' .
 				'</tr>';
 
 			$html .= '</tbody></table>';
@@ -315,7 +356,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 				// "Recalculate order" button
 				$html .= '<p>' .
 						'<a' .
-							' href="' . esc_url( add_query_arg( array( 'alg_wc_pgbc_recalculate_order_id' => $post->ID, '_wpnonce_alg_wc_pgbc' => wp_create_nonce( 'recalculate' ) ) ) ) . '"' .
+							' href="' . esc_url( add_query_arg( array( 'alg_wc_pgbc_recalculate_order_id' => $order->get_id(), '_wpnonce_alg_wc_pgbc' => wp_create_nonce( 'recalculate' ) ) ) ) . '"' .
 							' class="button"' .
 							' onclick="return confirm(\'' . esc_js( __( 'There is no undo for this action. Are you sure?', 'payment-gateways-by-currency-for-woocommerce' ) ) . '\');"' .
 						'>' . esc_html__( 'Recalculate with new rate', 'payment-gateways-by-currency-for-woocommerce' ) . '</a>' .
@@ -335,7 +376,7 @@ class Alg_WC_PGBC_Convert_Info_Backend {
 			$convert_order = sprintf( __( 'Convert order to %s', 'payment-gateways-by-currency-for-woocommerce' ), esc_html( $currency ) );
 			$html         .= '<p>' .
 					'<a' .
-						' href="' . esc_url( add_query_arg( array( 'alg_wc_pgbc_convert_order_id' => $post->ID, '_wpnonce_alg_wc_pgbc' => wp_create_nonce( 'convert' ) ) ) ) . '"' .
+						' href="' . esc_url( add_query_arg( array( 'alg_wc_pgbc_convert_order_id' => $order->get_id(), '_wpnonce_alg_wc_pgbc' => wp_create_nonce( 'convert' ) ) ) ) . '"' .
 						' class="button"' .
 						' onclick="return confirm(\'' . esc_js( __( 'There is no undo for this action. Are you sure?', 'payment-gateways-by-currency-for-woocommerce' ) ) . '\');"' .
 					'>' . $convert_order . '</a>' .

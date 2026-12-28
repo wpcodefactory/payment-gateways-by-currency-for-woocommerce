@@ -44,7 +44,7 @@ class Alg_WC_PGBC_Settings_Convert_Info_Backend extends Alg_WC_PGBC_Settings_Sec
 
 		$settings = array(
 			array(
-				'title'    => __( 'Convert Currency', 'payment-gateways-by-currency-for-woocommerce' ) . ': ' . __( 'Admin Options', 'payment-gateways-by-currency-for-woocommerce' ),
+				'title'    => __( 'Admin Options', 'payment-gateways-by-currency-for-woocommerce' ),
 				'type'     => 'title',
 				'id'       => 'alg_wc_pgbc_convert_currency_info_backend_options',
 			),

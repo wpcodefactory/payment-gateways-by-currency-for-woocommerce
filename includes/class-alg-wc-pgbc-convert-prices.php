@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert - Prices Class
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   2.0.0
  *
  * @author  Algoritmika Ltd.
@@ -79,7 +79,7 @@ class Alg_WC_PGBC_Convert_Prices {
 	/**
 	 * add_hooks.
 	 *
-	 * @version 3.9.0
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (dev) `woocommerce_cart_loaded_from_session`, `woocommerce_before_calculate_totals`?
@@ -110,6 +110,12 @@ class Alg_WC_PGBC_Convert_Prices {
 			add_filter( 'woocommerce_coupon_get_maximum_amount', array( $this, 'convert_price' ), PHP_INT_MAX );
 		}
 
+		// Shipping: percentages of the cart, and rates cached by WooCommerce
+		if ( $this->get_converter()->get_option( 'shipping' ) && 'yes' === get_option( 'alg_wc_pgbc_convert_currency_shipping_percent_once', 'no' ) ) {
+			add_filter( 'woocommerce_evaluate_shipping_cost_args', array( $this, 'unconvert_shipping_cost_args' ), PHP_INT_MAX );
+		}
+		add_filter( 'woocommerce_cart_shipping_packages', array( $this, 'add_conversion_to_shipping_packages' ), PHP_INT_MAX );
+
 		// Cart fees
 		if ( $this->get_converter()->get_option( 'cart_fee' ) ) {
 			add_action( 'woocommerce_cart_calculate_fees', array( $this, 'convert_cart_fees' ), PHP_INT_MAX );
@@ -120,6 +126,67 @@ class Alg_WC_PGBC_Convert_Prices {
 		add_filter( 'woocommerce_currency_symbol', array( $this, 'convert_currency_symbol' ), PHP_INT_MAX, 2 );
 		add_filter( 'wc_get_price_decimals', array( $this, 'convert_currency_decimals' ), PHP_INT_MAX );
 
+	}
+
+	/**
+	 * unconvert_shipping_cost_args.
+	 *
+	 * E.g., `[fee percent="10"]` in the "Flat rate" method: the cart cost is converted already, and the result will be converted as well.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function unconvert_shipping_cost_args( $args ) {
+		if ( ! empty( $args['cost'] ) && $this->get_converter()->do_convert() && ( $current_gateway = $this->get_converter()->get_current_gateway() ) ) {
+			if ( false !== ( $rate = $this->get_converter()->rates->get_gateway_rate( $current_gateway ) ) ) {
+				$args['cost'] = (float) $args['cost'] / (float) $rate;
+			}
+		}
+		return $args;
+	}
+
+	/**
+	 * add_conversion_to_shipping_packages.
+	 *
+	 * WooCommerce keeps shipping rates in the session until the package changes.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function add_conversion_to_shipping_packages( $packages ) {
+		if ( is_array( $packages ) && $this->get_converter()->do_convert() && ( $current_gateway = $this->get_converter()->get_current_gateway() ) ) {
+			if ( false !== ( $rate = $this->get_converter()->rates->get_gateway_rate( $current_gateway ) ) ) {
+				foreach ( $packages as &$package ) {
+					$package['alg_wc_pgbc'] = $this->get_converter()->get_gateway_currency( $current_gateway ) . $rate;
+				}
+			}
+		}
+		return $packages;
+	}
+
+	/**
+	 * convert_product_amount.
+	 *
+	 * Not cached, and not saved in the session.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @param   float        $price
+	 * @param   string|false $gateway
+	 * @return  float
+	 */
+	function convert_product_amount( $price, $gateway = false ) {
+		if ( false === $gateway ) {
+			if ( ! $this->get_converter()->do_convert() ) {
+				return $price;
+			}
+			$gateway = $this->get_converter()->get_current_gateway();
+		}
+		if ( ! $gateway || false === ( $rate = $this->get_converter()->rates->get_gateway_rate( $gateway ) ) ) {
+			return $price;
+		}
+		return apply_filters( 'alg_wc_pgbc_converted_product_price', $this->prepare_price( $price ) * $rate, $gateway );
 	}
 
 	/**
@@ -142,7 +209,7 @@ class Alg_WC_PGBC_Convert_Prices {
 			return $multi_currency->prices->unconvert_price_amount( $price );
 		}
 
-		// WOOCS – Currency Switcher for WooCommerce
+		// WOOCS - Currency Switcher for WooCommerce
 		if ( class_exists( 'WOOCS' ) ) {
 			global $WOOCS;
 			if ( $WOOCS ) {
@@ -159,7 +226,7 @@ class Alg_WC_PGBC_Convert_Prices {
 	/**
 	 * convert_order.
 	 *
-	 * @version 3.6.0
+	 * @version 4.2.0
 	 * @since   3.2.0
 	 *
 	 * @todo    (dev) add "Checks"
@@ -168,6 +235,12 @@ class Alg_WC_PGBC_Convert_Prices {
 	 * @todo    (dev) apply `alg_wc_pgbc_convert_currency_get_shop_currency`?
 	 */
 	function convert_order( $order ) {
+
+		// Checks
+		if ( ! $this->get_converter()->is_gateway_converted( $order->get_payment_method() ) || false === $this->get_converter()->rates->get_gateway_rate( $order->get_payment_method() ) ) {
+			return false;
+		}
+		$original_total = (float) $order->get_total();
 
 		// Get data
 		$data = array(
@@ -185,6 +258,7 @@ class Alg_WC_PGBC_Convert_Prices {
 		$this->calculate_order( $order, $data['convert_options'], 1, $data['convert_price_rate'] );
 
 		// Save new data in order meta
+		$data['original'] = array( 'total' => $original_total, 'charged_total' => (float) $order->get_total() );
 		$this->get_converter()->set_order_data( $order, $data );
 
 		// Return recalculated order
@@ -193,9 +267,30 @@ class Alg_WC_PGBC_Convert_Prices {
 	}
 
 	/**
+	 * can_recalculate_order.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @param   WC_Order $order
+	 * @return  bool     `true` if the order has conversion data, and its rate has changed
+	 */
+	function can_recalculate_order( $order ) {
+		$data = $this->get_converter()->get_order_data( $order );
+		return (
+			isset( $data['convert_price_currency'], $data['convert_price_gateway'], $data['shop_currency'] ) &&
+			! empty( $data['convert_price_rate'] ) &&
+			false !== ( $rate = $this->get_converter()->rates->get_gateway_rate( $data['convert_price_gateway'] ) ) &&
+			$rate != $data['convert_price_rate'] &&
+			$data['convert_price_currency'] === $this->get_converter()->get_gateway_currency( $data['convert_price_gateway'] ) &&
+			$data['shop_currency'] === get_option( 'woocommerce_currency' )
+		);
+	}
+
+	/**
 	 * recalculate_order.
 	 *
-	 * @version 3.6.0
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (dev) remove `$gateway  = $data['convert_price_gateway'];`?
@@ -223,7 +318,6 @@ class Alg_WC_PGBC_Convert_Prices {
 		) {
 			return $order;
 		}
-		$gateway  = $data['convert_price_gateway'];
 		$old_rate = $data['convert_price_rate'];
 		if ( $new_rate == $old_rate ) {
 			// Rates haven't changed - no need to recalculate the order
@@ -232,9 +326,14 @@ class Alg_WC_PGBC_Convert_Prices {
 		}
 
 		// Calculate order
+		$original_total = $this->get_converter()->original->get_order_total( $order, $data );
 		$this->calculate_order( $order, $data['convert_options'], $old_rate, $new_rate );
 
 		// Save new data in order meta
+		$data['original'] = array_merge(
+			( isset( $data['original'] ) && is_array( $data['original'] ) ? $data['original'] : array() ),
+			array( 'total' => $original_total, 'charged_total' => (float) $order->get_total() )
+		);
 		$data['convert_price_rate'] = $new_rate;
 		$this->get_converter()->set_order_data( $order, $data );
 
@@ -287,12 +386,12 @@ class Alg_WC_PGBC_Convert_Prices {
 	/**
 	 * convert_currency.
 	 *
-	 * @version 3.1.0
+	 * @version 4.2.0
 	 * @since   1.4.0
 	 */
 	function convert_currency( $_currency ) {
 		if ( $this->get_converter()->do_convert() && ( $current_gateway = $this->get_converter()->get_current_gateway() ) ) {
-			if ( false !== ( $currency = $this->get_converter()->get_gateway_currency( $current_gateway ) ) ) {
+			if ( false !== ( $currency = $this->get_converter()->get_gateway_currency( $current_gateway ) ) && ! $this->get_converter()->is_rate_missing( $current_gateway ) ) {
 				return $currency;
 			}
 		}
@@ -319,12 +418,12 @@ class Alg_WC_PGBC_Convert_Prices {
 	/**
 	 * convert_currency_decimals.
 	 *
-	 * @version 3.9.0
+	 * @version 4.2.0
 	 * @since   3.9.0
 	 */
 	function convert_currency_decimals( $_decimals ) {
 		if ( $this->get_converter()->do_convert() && ( $current_gateway = $this->get_converter()->get_current_gateway() ) ) {
-			if ( false !== ( $currency_decimals = $this->get_converter()->get_gateway_currency_num_decimals( $current_gateway ) ) ) {
+			if ( false !== ( $currency_decimals = $this->get_converter()->get_gateway_currency_num_decimals( $current_gateway ) ) && ! $this->get_converter()->is_rate_missing( $current_gateway ) ) {
 				return $currency_decimals;
 			}
 		}
@@ -431,13 +530,15 @@ class Alg_WC_PGBC_Convert_Prices {
 	/**
 	 * get_cache_product_id.
 	 *
-	 * @version 3.8.0
+	 * @version 4.2.0
 	 * @since   3.0.2
 	 *
 	 * @todo    (dev) `product_id_and_data` || `product_id_and_changes`: make default?
 	 */
-	function get_cache_product_id( $product ) {
+	function get_cache_product_id( $product, $price = '' ) {
 		switch ( $this->cache_product_id ) {
+			case 'product_id_and_price':
+				return sprintf( '%s-%s', $product->get_id(), $price );
 			case 'product_id_and_data':
 				return sprintf( '%s-%s', $product->get_id(), base64_encode( http_build_query( $product->get_data(), ',', ',' ) ) );
 			case 'product_id_and_changes':
@@ -450,7 +551,7 @@ class Alg_WC_PGBC_Convert_Prices {
 	/**
 	 * convert_price.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   1.4.0
 	 *
 	 * @todo    (dev) `cache`: shipping, fees, etc.?
@@ -476,14 +577,16 @@ class Alg_WC_PGBC_Convert_Prices {
 				// Price caching
 				$do_cache = ( $this->do_cache_prices && $product && is_a( $product, 'WC_Product' ) );
 				if ( $do_cache ) {
-					$cache_product_id = $this->get_cache_product_id( $product );
+					$cache_product_id = $this->get_cache_product_id( $product, $price );
 					if ( isset( $this->convert_price_cache[ $current_gateway ][ $cache_product_id ] ) ) {
 						return $this->convert_price_cache[ $current_gateway ][ $cache_product_id ];
 					}
 				}
 
 				// Price
-				$price = $this->prepare_price( $price ) * $rate;
+				$price = ( $product && is_a( $product, 'WC_Product' ) ?
+					$this->convert_product_amount( $price, $current_gateway ) :
+					$this->prepare_price( $price ) * $rate );
 
 				// Session data
 				$this->get_converter()->add_to_session_data( array(

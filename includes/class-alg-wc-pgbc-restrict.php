@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Restrict
  *
- * @version 3.4.1
+ * @version 4.2.0
  * @since   2.0.0
  *
  * @author  Algoritmika Ltd.
@@ -29,11 +29,12 @@ class Alg_WC_PGBC_Restrict {
 	/**
 	 * restrict_payment_gateways.
 	 *
-	 * @version 3.4.1
+	 * @version 4.2.0
 	 * @since   1.0.0
 	 */
 	function restrict_payment_gateways( $available_gateways ) {
-		$current_currency = get_woocommerce_currency();
+		$order            = ( ( $core = alg_wc_pgbc()->core ) ? $core->convert->get_pay_page_order() : false ); // Payment link: currency of the order.
+		$current_currency = ( $order ? $order->get_currency() : get_woocommerce_currency() );
 		$incl_currencies  = get_option( 'alg_wc_payment_gateways_by_currency_incl', array() );
 		$excl_currencies  = get_option( 'alg_wc_payment_gateways_by_currency_excl', array() );
 		foreach ( $available_gateways as $key => $gateway ) {

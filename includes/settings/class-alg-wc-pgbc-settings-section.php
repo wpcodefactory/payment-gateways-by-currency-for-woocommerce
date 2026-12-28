@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Section Settings
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -79,11 +79,12 @@ class Alg_WC_PGBC_Settings_Section {
 	/**
 	 * get_pro_desc.
 	 *
-	 * @version 1.4.0
+	 * @version 4.2.0
 	 * @since   1.4.0
 	 */
 	function get_pro_desc() {
-		return sprintf( 'You will need %s plugin to set options for this payment gateway.',
+		/* translators: %s: plugin link. */
+		return sprintf( __( 'You will need %s plugin to set options for this payment gateway.', 'payment-gateways-by-currency-for-woocommerce' ),
 			'<a target="_blank" href="https://wpfactory.com/item/payment-gateways-by-currency-for-woocommerce/">' . 'Payment Gateway Currency for WooCommerce Pro' . '</a>' );
 	}
 

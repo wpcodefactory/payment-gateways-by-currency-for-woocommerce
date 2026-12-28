@@ -1,9 +1,9 @@
 === Payment Gateway Currency for WooCommerce ===
 Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, payment gateway, payment method, currency, multi-currency
-Requires at least: 4.4
-Tested up to: 7.1
-Stable tag: 4.1.8
+Requires at least: 5.0
+Tested up to: 7.2
+Stable tag: 4.2.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -24,6 +24,10 @@ This mode will convert cart currencies and prices by the currency exchange rates
 * Shipping, coupons and cart fees conversions are optional.
 * Prices can be converted right away on the cart and checkout pages, or only on the "thank you" page and in the final order.
 * Optionally show currently used currency conversion rates, converted and unconverted prices on frontend and in emails to your customers.
+* Works with the classic cart and checkout, and with the Cart and Checkout blocks.
+* Optionally show one line under the order total, for example: "Your total of $100.00 USD is charged as 92.00 EUR (1 USD = 0.92 EUR)".
+* The original amounts are saved with the order, so you always know what it was worth in your shop currency.
+* A warning if a conversion rate is missing or old.
 * WooCommerce Analytics compatible.
 * And more...
 
@@ -40,7 +44,7 @@ This mode lets you set allowed currencies for WooCommerce payment gateways. For 
 * [YITH WooCommerce Account Funds Premium](https://yithemes.com/themes/plugins/yith-woocommerce-account-funds/) plugin.
 * [YITH WooCommerce Product Add-Ons](https://wordpress.org/plugins/yith-woocommerce-product-add-ons/) plugin.
 * [WooCommerce Multilingual (WPML)](https://wordpress.org/plugins/woocommerce-multilingual/) plugin.
-* [WOOCS – Currency Switcher for WooCommerce](https://wordpress.org/plugins/woocommerce-currency-switcher/) plugin.
+* [WOOCS - Currency Switcher for WooCommerce](https://wordpress.org/plugins/woocommerce-currency-switcher/) plugin.
 * [WooCommerce Subscriptions](https://woocommerce.com/products/woocommerce-subscriptions/) plugin.
 * [Payment Plugins for PayPal WooCommerce](https://wordpress.org/plugins/pymntpl-paypal-woocommerce/) plugin.
 * And more...
@@ -54,7 +58,12 @@ The **free version** allows setting currencies for all standard WooCommerce paym
 * Cash on delivery (COD),
 * PayPal (including [WooCommerce PayPal Payments](https://wordpress.org/plugins/woocommerce-paypal-payments/)).
 
-With the [Pro version](https://wpfactory.com/item/payment-gateways-by-currency-for-woocommerce/) you can set currencies for **any payment gateway**.
+With the [Pro version](https://wpfactory.com/item/payment-gateways-by-currency-for-woocommerce/) you can also:
+
+* set currencies for **any payment gateway**,
+* get automatic rates for over 200 currencies, including DOP, VND, EGP and AED,
+* add a margin to the rate for each payment gateway, for example, to cover exchange fees,
+* round converted prices for each payment gateway, for example, to 12.99 or to whole numbers.
 
 ### &#128472; Feedback ###
 
@@ -81,6 +90,12 @@ This plugin can fetch currency exchange rates from the following third-party ser
 * What data is sent and when: when rates are updated from the Fixer.io server, the plugin sends your Fixer.io API key and the currency codes for which rates are requested. No personal data is sent.
 * Service links: [Fixer.io](https://fixer.io/), [Terms of use](https://fixer.io/terms), [Privacy policy](https://fixer.io/privacy).
 
+**Frankfurter** (Pro version only)
+
+* What the service is and what it is used for: Frankfurter provides currency exchange rates from central banks, which the plugin uses to convert prices and currencies.
+* What data is sent and when: when rates are updated from the Frankfurter server, the plugin sends the currency codes for which rates are requested. No personal data is sent.
+* Service links: [Frankfurter](https://frankfurter.dev/).
+
 == Installation ==
 
 1. Upload the entire plugin folder to the `/wp-content/plugins/` directory.
@@ -93,6 +108,32 @@ This plugin can fetch currency exchange rates from the following third-party ser
 2. Convert currencies.
 
 == Changelog ==
+
+= 4.2.0 - 28/12/2026 =
+* Feature - Cart and Checkout blocks: prices and currency are now converted there as well.
+* Feature - "Original total at checkout" option added (one line under the order total; classic checkout and blocks).
+* Feature - Original amounts (total, subtotal, discount, shipping, fees, taxes, products) are saved with the order, and shown in the order and in the orders list.
+* Feature - Warnings for missing rates, old rates, and rates without a currency.
+* Feature - Pro - "Margin (%)" and "Round prices" options added for each payment gateway.
+* Feature - Pro - "Frankfurter" rates server added (over 200 currencies).
+* Fix - No conversion rate, or a rate of zero: customers pay in the shop currency (instead of the same amount in another currency, or nothing).
+* Fix - WooCommerce PayPal Payments: the currency sent to PayPal always matches the amount.
+* Fix - Changing the currency of a payment gateway removes the old conversion rate.
+* Fix - "Product ID and price" option added for the prices cache: the same product at two prices is converted correctly. On for new stores.
+* Fix - "Percentage shipping" option added: percentages in "Flat rate" shipping are converted only once. On for new stores.
+* Fix - Shipping prices of one payment gateway are not used for another one.
+* Fix - High-Performance Order Storage (HPOS): order meta box and orders list column are shown again.
+* Fix - Products added to an order in admin are not converted by the payment gateway from the admin's own cart.
+* Fix - Automatic rates: errors are shown, and small rates (e.g., 0.0000385) are not cut off.
+* Fix - Automatic rates are updated when the shop currency is changed.
+* Fix - Restrict currencies: the "Pay for order" page uses the currency of the order.
+* Fix - Conversion rate is also shown in emails sent later.
+* Fix - "Recalculate" and "Convert" order buttons say if the order was not changed.
+* Dev - Fixer.io and ECB rates are requested over HTTPS.
+* Dev - Fewer database queries on the frontend.
+* Dev - Settings restyled.
+* Dev - WPFactory Cross-Selling - Library updated (to v1.2.4).
+* Tested up to: 7.2.
 
 = 4.1.8 - 23/11/2026 =
 * WC tested up to: 11.3.
@@ -267,7 +308,7 @@ This plugin can fetch currency exchange rates from the following third-party ser
 
 = 3.3.0 - 05/04/2022 =
 * Dev - Convert Currency - Automatic Currency Exchange Rates - "Multiplier" option added.
-* Dev - Convert Currency - "WOOCS – Currency Switcher for WooCommerce" plugin compatibility added.
+* Dev - Convert Currency - "WOOCS - Currency Switcher for WooCommerce" plugin compatibility added.
 * Dev - Convert Currency - Shortcodes - `[alg_wc_pgbc_product_price_table]` - Preparing price now (i.e., un-converting WPML, etc. conversions).
 * Dev - Convert Currency - Developers - `alg_wc_pgbc_convert_currency_rate` filter added.
 * Dev - Convert Currency - Developers - `alg_wc_pgbc_do_convert_shipping_package_rate` filter added.

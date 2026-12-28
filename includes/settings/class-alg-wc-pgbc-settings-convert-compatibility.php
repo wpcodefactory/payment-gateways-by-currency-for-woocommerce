@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert - Compatibility Section Settings
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   3.8.0
  *
  * @author  Algoritmika Ltd.
@@ -29,7 +29,7 @@ class Alg_WC_PGBC_Settings_Convert_Compatibility extends Alg_WC_PGBC_Settings_Se
 	/**
 	 * get_settings.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   3.8.0
 	 *
 	 * @todo    (dev) [!] `alg_wc_pgbc_convert_currency_yith_product_add_ons`: better solution for "Recommended settings: ..."
@@ -45,7 +45,7 @@ class Alg_WC_PGBC_Settings_Convert_Compatibility extends Alg_WC_PGBC_Settings_Se
 	function get_settings() {
 		return array(
 			array(
-				'title'    => __( 'Convert Currency', 'payment-gateways-by-currency-for-woocommerce' ) . ': ' . __( 'Compatibility Options', 'payment-gateways-by-currency-for-woocommerce' ),
+				'title'    => __( 'Compatibility Options', 'payment-gateways-by-currency-for-woocommerce' ),
 				'type'     => 'title',
 				'id'       => 'alg_wc_pgbc_convert_currency_compatibility_options',
 			),
@@ -91,7 +91,8 @@ class Alg_WC_PGBC_Settings_Convert_Compatibility extends Alg_WC_PGBC_Settings_Se
 				/* translators: %s: plugin link. */
 				'desc_tip' => sprintf( __( 'Enables compatibility with the %s plugin.', 'payment-gateways-by-currency-for-woocommerce' ),
 						'<a target="_blank" href="' . 'https://wordpress.org/plugins/woocommerce-paypal-payments/' . '">' .
-							__( 'WooCommerce PayPal Payments', 'payment-gateways-by-currency-for-woocommerce' ) . '</a>' ),
+							__( 'WooCommerce PayPal Payments', 'payment-gateways-by-currency-for-woocommerce' ) . '</a>' ) . ' ' .
+					__( 'If you use its other methods too (e.g., cards), set the same currency for them.', 'payment-gateways-by-currency-for-woocommerce' ),
 				'id'       => 'alg_wc_pgbc_convert_currency_ppcp',
 				'default'  => 'no',
 				'type'     => 'checkbox',

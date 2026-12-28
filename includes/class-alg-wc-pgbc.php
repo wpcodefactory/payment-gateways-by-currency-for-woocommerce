@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Main Class
  *
- * @version 4.1.3
+ * @version 4.2.0
  * @since   1.0.0
  *
  * @author  Algoritmika Ltd.
@@ -111,7 +111,7 @@ final class Alg_WC_PGBC {
 	/**
 	 * wc_declare_compatibility.
 	 *
-	 * @version 3.7.3
+	 * @version 4.2.0
 	 * @since   3.6.0
 	 *
 	 * @see     https://github.com/woocommerce/woocommerce/wiki/High-Performance-Order-Storage-Upgrade-Recipe-Book#declaring-extension-incompatibility
@@ -124,6 +124,7 @@ final class Alg_WC_PGBC {
 			);
 			foreach ( $files as $file ) {
 				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', $file, true );
+				\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', $file, true );
 			}
 		}
 	}
@@ -141,7 +142,7 @@ final class Alg_WC_PGBC {
 	/**
 	 * admin.
 	 *
-	 * @version 4.1.3
+	 * @version 4.2.0
 	 * @since   1.1.0
 	 */
 	function admin() {
@@ -157,6 +158,9 @@ final class Alg_WC_PGBC {
 
 		// Settings
 		add_filter( 'woocommerce_get_settings_pages', array( $this, 'add_woocommerce_settings_tab' ) );
+
+		// Missing or old rates
+		add_action( 'admin_notices', array( $this, 'rate_warnings' ) );
 
 		// Version update
 		if ( get_option( 'alg_wc_payment_gateways_by_currency_version', '' ) !== $this->version ) {
@@ -247,12 +251,90 @@ final class Alg_WC_PGBC {
 	}
 
 	/**
+	 * rate_warnings.
+	 *
+	 * On the "Orders" page. On the settings page they are above the settings.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function rate_warnings() {
+		$screen = get_current_screen();
+		if (
+			! $screen || ! in_array( $screen->id, array( 'edit-shop_order', 'woocommerce_page_wc-orders' ), true ) ||
+			isset( $_GET['action'] ) || ! current_user_can( 'manage_woocommerce' ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		) {
+			return;
+		}
+		foreach ( $this->core->convert->rates->get_warnings() as $warning ) {
+			echo '<div class="notice notice-warning"><p><strong>' . esc_html__( 'Payment Gateway Currency', 'payment-gateways-by-currency-for-woocommerce' ) . ':</strong> ' .
+				esc_html( $warning ) . ' <a href="' . esc_url( admin_url( 'admin.php?page=wc-settings&tab=alg_wc_pgbc' ) ) . '">' .
+				esc_html__( 'Settings', 'payment-gateways-by-currency-for-woocommerce' ) . '</a></p></div>';
+		}
+	}
+
+	/**
+	 * get_recommended_options.
+	 *
+	 * On for new stores. Current stores choose, as these options change amounts or what customers see.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @return  array
+	 */
+	function get_recommended_options() {
+		return array(
+			'alg_wc_pgbc_convert_currency_cache_product_id'      => 'product_id_and_price',
+			'alg_wc_pgbc_convert_currency_shipping_percent_once' => 'yes',
+			'alg_wc_pgbc_convert_currency_charge_line'           => 'yes',
+		);
+	}
+
+	/**
+	 * set_recommended_options.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function set_recommended_options() {
+		foreach ( $this->get_recommended_options() as $option => $value ) {
+			add_option( $option, $value );
+		}
+	}
+
+	/**
+	 * is_new_store.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @return  bool
+	 */
+	function is_new_store() {
+		foreach ( array(
+			'alg_wc_payment_gateways_by_currency_version',
+			'alg_wc_payment_gateways_by_currency_plugin_enabled',
+			'alg_wc_pgbc_convert_currency_enabled',
+			'alg_wc_pgbc_convert_currency',
+		) as $option ) {
+			if ( false !== get_option( $option ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
 	 * version_updated.
 	 *
-	 * @version 1.4.0
+	 * @version 4.2.0
 	 * @since   1.1.0
 	 */
 	function version_updated() {
+		if ( $this->is_new_store() ) {
+			$this->set_recommended_options();
+		}
 		do_action( 'alg_wc_pgbc_version_updated' );
 		update_option( 'alg_wc_payment_gateways_by_currency_version', $this->version );
 	}

@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert - Frontend Info Section Settings
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   3.0.0
  *
  * @author  Algoritmika Ltd.
@@ -57,7 +57,7 @@ class Alg_WC_PGBC_Settings_Convert_Info extends Alg_WC_PGBC_Settings_Section {
 	/**
 	 * get_settings.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   3.0.0
 	 *
 	 * @todo    (dev) add `$select_all_buttons` to all `multiselect`?
@@ -95,14 +95,23 @@ class Alg_WC_PGBC_Settings_Convert_Info extends Alg_WC_PGBC_Settings_Section {
 		// General Settings
 		$general_settings = array(
 			array(
-				'title'    => __( 'Convert Currency', 'payment-gateways-by-currency-for-woocommerce' ) . ': ' . __( 'Frontend Info Options', 'payment-gateways-by-currency-for-woocommerce' ),
+				'title'    => __( 'Frontend Info Options', 'payment-gateways-by-currency-for-woocommerce' ),
 				'type'     => 'title',
 				'id'       => 'alg_wc_pgbc_convert_currency_info_frontend_options',
 			),
 			array(
+				'title'    => __( 'Original total at checkout', 'payment-gateways-by-currency-for-woocommerce' ),
+				'desc'     => __( 'Enable', 'payment-gateways-by-currency-for-woocommerce' ),
+				'desc_tip' => __( 'Shows one line under the order total, e.g., "Your total of $100.00 USD is charged as 92.00 EUR (1 USD = 0.92 EUR)". For the classic checkout, and for the Cart and Checkout blocks.', 'payment-gateways-by-currency-for-woocommerce' ),
+				'id'       => 'alg_wc_pgbc_convert_currency_charge_line',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
 				'title'    => __( 'Frontend info', 'payment-gateways-by-currency-for-woocommerce' ),
 				'desc'     => '<strong>' . __( 'Enable', 'payment-gateways-by-currency-for-woocommerce' ) . '</strong>',
-				'desc_tip' => __( 'This will display used conversion rate, etc. in cart, checkout, order details, etc. on frontend and in emails.', 'payment-gateways-by-currency-for-woocommerce' ),
+				'desc_tip' => __( 'This will display used conversion rate, etc. in cart, checkout, order details, etc. on frontend and in emails.', 'payment-gateways-by-currency-for-woocommerce' ) . ' ' .
+					__( 'The Cart and Checkout blocks show only the original total line above.', 'payment-gateways-by-currency-for-woocommerce' ),
 				'id'       => 'alg_wc_pgbc_convert_currency_show_info',
 				'default'  => 'no',
 				'type'     => 'checkbox',

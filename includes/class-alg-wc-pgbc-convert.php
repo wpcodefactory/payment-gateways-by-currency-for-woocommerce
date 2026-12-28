@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   2.0.0
  *
  * @author  Algoritmika Ltd.
@@ -103,9 +103,33 @@ class Alg_WC_PGBC_Convert {
 	public $last_known_current_gateway;
 
 	/**
+	 * blocks.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	public $blocks;
+
+	/**
+	 * original.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	public $original;
+
+	/**
+	 * paused.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	public $paused = 0;
+
+	/**
 	 * Constructor.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (dev) YITH WooCommerce Product Add-Ons: use `yith_wapo_addon_prices_on_cart` filter?
@@ -130,6 +154,12 @@ class Alg_WC_PGBC_Convert {
 
 		// Price and currency conversions
 		$this->prices = require_once( 'class-alg-wc-pgbc-convert-prices.php' );
+
+		// Cart and Checkout blocks
+		$this->blocks = require_once( 'class-alg-wc-pgbc-convert-blocks.php' );
+
+		// Amounts in the shop currency
+		$this->original = require_once( 'class-alg-wc-pgbc-convert-original.php' );
 
 		// Hooks
 		if ( 'yes' === get_option( 'alg_wc_pgbc_convert_currency_enabled', 'no' ) ) {
@@ -162,7 +192,7 @@ class Alg_WC_PGBC_Convert {
 
 			// "My account > Orders > Pay": Lock gateway
 			if ( 'yes' === get_option( 'alg_wc_pgbc_convert_currency_order_pay_lock_gateway', 'yes' ) ) {
-				add_action( 'before_woocommerce_pay', array( $this, 'order_pay_lock_gateway_hook' ) );
+				$this->order_pay_lock_gateway_hook();
 			}
 
 			// Add `bdi` tag to `wp_kses_allowed_html`
@@ -174,6 +204,7 @@ class Alg_WC_PGBC_Convert {
 			if ( 'yes' === get_option( 'alg_wc_pgbc_convert_currency_ppcp', 'no' ) ) {
 				add_action( 'init', array( $this, 'ppcp_init' ) );
 				add_filter( 'ppcp_request_args', array( $this, 'ppcp_request_args' ), PHP_INT_MAX );
+				add_filter( 'woocommerce_paypal_payments_localized_script_data', array( $this, 'ppcp_script_data' ), PHP_INT_MAX );
 			}
 
 			// YITH WooCommerce Account Funds Premium
@@ -290,7 +321,7 @@ class Alg_WC_PGBC_Convert {
 	/**
 	 * ppcp_init.
 	 *
-	 * @version 3.9.1
+	 * @version 4.2.0
 	 * @since   3.4.2
 	 *
 	 * @todo    (dev) extra check: using "smart button" (on checkout)?
@@ -305,15 +336,34 @@ class Alg_WC_PGBC_Convert {
 	/**
 	 * ppcp_localize.
 	 *
-	 * @version 3.7.4
+	 * @version 4.2.0
 	 * @since   3.4.2
 	 */
 	function ppcp_localize( $l10n, $handle, $object_name ) {
 		if (
 			'ppcp-smart-button' === $handle &&
-			'PayPalCommerceGateway' === $object_name &&
-			false !== ( $currency = $this->get_gateway_currency( 'ppcp-gateway' ) )
+			'PayPalCommerceGateway' === $object_name
 		) {
+			$l10n = $this->ppcp_script_data( $l10n );
+		}
+		return $l10n;
+	}
+
+	/**
+	 * ppcp_script_data.
+	 *
+	 * Currency of the PayPal script. The Checkout block gets it from the PayPal plugin directly.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function ppcp_script_data( $l10n ) {
+		if ( ! is_array( $l10n ) || ! $this->is_gateway_converted( 'ppcp-gateway' ) ) {
+			return $l10n;
+		}
+		$order    = $this->get_pay_page_order();
+		$currency = ( $order ? $order->get_currency() : $this->get_gateway_currency( 'ppcp-gateway' ) );
+		if ( $currency ) {
 			if ( ! empty( $l10n['button']['url'] ) ) {
 				$l10n['button']['url'] = add_query_arg( 'currency', $currency, $l10n['button']['url'] );
 			}
@@ -333,49 +383,96 @@ class Alg_WC_PGBC_Convert {
 	/**
 	 * ppcp_request_args.
 	 *
-	 * @version 4.1.6
+	 * Amounts and currencies are converted by the PayPal plugin itself, as it reads them from the cart. This is for its
+	 * versions that take the currency from the settings. The currency is changed only when the amount is the converted
+	 * cart total: another amount must never get another currency.
+	 *
+	 * @version 4.2.0
 	 * @since   4.0.1
 	 */
 	function ppcp_request_args( $args ) {
 		if (
-			isset( $args['body'] ) &&
-			false !== ( $currency = $this->get_gateway_currency( 'ppcp-gateway' ) )
+			! isset( $args['body'] ) || ! is_string( $args['body'] ) || false === strpos( $args['body'], 'purchase_units' ) ||
+			! $this->do_convert() || 'ppcp-gateway' !== $this->get_current_gateway() || ! $this->is_gateway_converted( 'ppcp-gateway' ) ||
+			! function_exists( 'WC' ) || ! WC()->cart
 		) {
-			$body = json_decode( $args['body'] );
+			return $args;
+		}
+		$body = json_decode( $args['body'] );
+		if ( ! isset( $body->purchase_units ) || ! is_array( $body->purchase_units ) ) {
+			return $args;
+		}
+		$from       = get_option( 'woocommerce_currency' );
+		$to         = $this->get_gateway_currency( 'ppcp-gateway' );
+		$cart_total = (float) WC()->cart->get_total( 'edit' );
+		$is_changed = false;
+		foreach ( $body->purchase_units as $purchase_unit ) {
 			if (
-				isset( $body->purchase_units ) &&
-				is_array( $body->purchase_units )
+				isset( $purchase_unit->amount->currency_code, $purchase_unit->amount->value ) &&
+				$from === $purchase_unit->amount->currency_code && $from !== $to &&
+				abs( (float) $purchase_unit->amount->value - $cart_total ) < 0.01
 			) {
-				foreach ( $body->purchase_units as &$purchase_unit ) {
-					// Amount
-					if ( isset( $purchase_unit->amount->currency_code ) ) {
-						$purchase_unit->amount->currency_code = $currency;
-					}
-					if ( isset( $purchase_unit->amount->breakdown->item_total->currency_code ) ) {
-						$purchase_unit->amount->breakdown->item_total->currency_code = $currency;
-					}
-					if ( isset( $purchase_unit->amount->breakdown->shipping->currency_code ) ) {
-						$purchase_unit->amount->breakdown->shipping->currency_code = $currency;
-					}
-					if ( isset( $purchase_unit->amount->breakdown->tax_total->currency_code ) ) {
-						$purchase_unit->amount->breakdown->tax_total->currency_code = $currency;
-					}
-					// Items
-					if (
-						isset( $purchase_unit->items ) &&
-						is_array( $purchase_unit->items )
-					) {
-						foreach ( $purchase_unit->items as &$item ) {
-							if ( isset( $item->unit_amount->currency_code ) ) {
-								$item->unit_amount->currency_code = $currency;
-							}
-						}
-					}
-				}
+				$this->replace_currency_code( $purchase_unit, $from, $to );
+				$is_changed = true;
 			}
+		}
+		if ( $is_changed ) {
 			$args['body'] = wp_json_encode( $body );
 		}
 		return $args;
+	}
+
+	/**
+	 * replace_currency_code.
+	 *
+	 * All parts of a request must have the same currency: items, shipping, taxes, discount, etc.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function replace_currency_code( $data, $from, $to ) {
+		foreach ( $data as $key => $value ) {
+			if ( is_object( $value ) || is_array( $value ) ) {
+				$this->replace_currency_code( $value, $from, $to );
+			} elseif ( 'currency_code' === $key && $from === $value && is_object( $data ) ) {
+				$data->currency_code = $to;
+			}
+		}
+	}
+
+	/**
+	 * is_ppcp_request.
+	 *
+	 * AJAX request of the "WooCommerce PayPal Payments" plugin.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @return  bool
+	 */
+	function is_ppcp_request() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The plugin that owns the request checks its nonce.
+		$action = ( isset( $_REQUEST['wc-ajax'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['wc-ajax'] ) ) : '' );
+		return ( 0 === strpos( $action, 'ppc-' ) && 'yes' === get_option( 'alg_wc_pgbc_convert_currency_ppcp', 'no' ) );
+	}
+
+	/**
+	 * get_ppcp_request_gateway.
+	 *
+	 * The shopper can use a PayPal button while another payment gateway is selected.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @return  string
+	 */
+	function get_ppcp_request_gateway() {
+		static $gateway;
+		if ( ! isset( $gateway ) ) {
+			$data    = json_decode( (string) file_get_contents( 'php://input' ), true );
+			$gateway = ( ! empty( $data['payment_method'] ) && is_string( $data['payment_method'] ) ? sanitize_text_field( $data['payment_method'] ) : 'ppcp-gateway' );
+		}
+		return $gateway;
 	}
 
 	/**
@@ -400,10 +497,10 @@ class Alg_WC_PGBC_Convert {
 	/**
 	 * order_pay_lock_gateway_hook.
 	 *
-	 * @version 2.1.0
-	 * @since   2.1.0
+	 * Not on `before_woocommerce_pay`: the payment itself is processed before the page is shown.
 	 *
-	 * @todo    (dev) run this directly (i.e., instead of on `before_woocommerce_pay`)?
+	 * @version 4.2.0
+	 * @since   2.1.0
 	 */
 	function order_pay_lock_gateway_hook() {
 		add_filter( 'woocommerce_available_payment_gateways', array( $this, 'order_pay_lock_gateway' ), PHP_INT_MAX );
@@ -412,7 +509,7 @@ class Alg_WC_PGBC_Convert {
 	/**
 	 * order_pay_lock_gateway.
 	 *
-	 * @version 2.1.0
+	 * @version 4.2.0
 	 * @since   2.1.0
 	 *
 	 * @todo    (feature) same for "Restrict" section
@@ -421,14 +518,9 @@ class Alg_WC_PGBC_Convert {
 	 * @todo    (dev) make this optional: `add_filter( 'woocommerce_pay_order_button_html', '__return_empty_string', PHP_INT_MAX )`?
 	 */
 	function order_pay_lock_gateway( $available_gateways ) {
-		if ( is_checkout_pay_page() ) {
-			global $wp;
-			if (
-				( $order_id      = absint( $wp->query_vars['order-pay'] ) ) && // `is_checkout_pay_page()` makes sure that `! empty( $wp->query_vars['order-pay'] )`
-				( $order         = wc_get_order( $order_id ) ) &&
-				( $order_gateway = $order->get_payment_method() )
-			) {
-				$available_gateways = ( isset( $available_gateways[ $order_gateway ] ) ? array( $available_gateways[ $order_gateway ] ) : array() );
+		if ( $this->is_pay_page() ) {
+			if ( ( $order = $this->get_pay_page_order() ) && ( $order_gateway = $order->get_payment_method() ) ) {
+				$available_gateways = ( isset( $available_gateways[ $order_gateway ] ) ? array( $order_gateway => $available_gateways[ $order_gateway ] ) : array() );
 			}
 			if ( empty( $available_gateways ) ) {
 				add_filter( 'woocommerce_pay_order_button_html', '__return_empty_string', PHP_INT_MAX );
@@ -438,13 +530,44 @@ class Alg_WC_PGBC_Convert {
 	}
 
 	/**
+	 * is_pay_page.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @return  bool
+	 */
+	function is_pay_page() {
+		return ( did_action( 'wp' ) && is_checkout_pay_page() );
+	}
+
+	/**
+	 * get_pay_page_order.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @return  WC_Order|false
+	 */
+	function get_pay_page_order() {
+		global $wp;
+		return ( $this->is_pay_page() ? wc_get_order( absint( $wp->query_vars['order-pay'] ) ) : false );
+	}
+
+	/**
 	 * get_rate_step_attribute.
 	 *
-	 * @version 2.1.0
+	 * With the default step, rates with more decimals (e.g., 0.0000385) must be accepted as well.
+	 *
+	 * @version 4.2.0
 	 * @since   2.1.0
 	 */
 	function get_rate_step_attribute() {
-		return ( 'no' === get_option( 'alg_wc_pgbc_convert_currency_rate_type_text', 'no' ) ? array( 'step' => $this->get_rate_step() ) : array() );
+		if ( 'no' !== get_option( 'alg_wc_pgbc_convert_currency_rate_type_text', 'no' ) ) {
+			return array();
+		}
+		$step = $this->get_rate_step();
+		return array( 'step' => ( '0.000001' === $step ? 'any' : $step ) );
 	}
 
 	/**
@@ -532,6 +655,39 @@ class Alg_WC_PGBC_Convert {
 	}
 
 	/**
+	 * is_rate_missing.
+	 *
+	 * Currency is set, but there is no rate: prices and currency stay as they are.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @param   string $gateway
+	 * @return  bool
+	 */
+	function is_rate_missing( $gateway ) {
+		$currency = $this->get_gateway_currency( $gateway );
+		return (
+			false !== $currency &&
+			get_option( 'woocommerce_currency' ) !== $currency &&
+			false === $this->rates->get_gateway_rate( $gateway )
+		);
+	}
+
+	/**
+	 * is_gateway_converted.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @param   string $gateway
+	 * @return  bool
+	 */
+	function is_gateway_converted( $gateway ) {
+		return ( $gateway && false !== $this->get_gateway_currency( $gateway ) && ! $this->is_rate_missing( $gateway ) );
+	}
+
+	/**
 	 * get_gateway_currency_symbols.
 	 *
 	 * @version 2.0.0
@@ -588,7 +744,7 @@ class Alg_WC_PGBC_Convert {
 	/**
 	 * recalculate_wc_subscriptions_renewal_order.
 	 *
-	 * @version 3.6.0
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (test) `wc_get_order( $subscription->get_parent_id() )`
@@ -596,6 +752,9 @@ class Alg_WC_PGBC_Convert {
 	 */
 	function recalculate_wc_subscriptions_renewal_order( $renewal_order, $subscription ) {
 		$data          = $this->get_order_data( wc_get_order( $subscription->get_parent_id() ) );
+		if ( is_array( $data ) ) {
+			unset( $data['original'] ); // Amounts of the parent order.
+		}
 		$renewal_order = $this->prices->recalculate_order( $renewal_order, $data );
 		return $renewal_order;
 	}
@@ -603,13 +762,29 @@ class Alg_WC_PGBC_Convert {
 	/**
 	 * save_order_pgbc_data.
 	 *
-	 * @version 3.6.0
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 */
-	function save_order_pgbc_data( $order_id ) {
-		$data = WC()->session->get( 'alg_wc_pgbc_data', array() );
+	function save_order_pgbc_data( $order_id, $order = false ) {
+		$order   = ( $order ? $order : wc_get_order( $order_id ) );
+		$data    = WC()->session->get( 'alg_wc_pgbc_data', array() );
+		$gateway = ( $order ? $order->get_payment_method() : '' );
+
+		// Data of another gateway
+		if ( $gateway && isset( $data['convert_price_gateway'] ) && $gateway !== $data['convert_price_gateway'] ) {
+			$data = array();
+		}
+
+		// Amounts in the shop currency
+		if ( $order && WC()->cart && ! empty( $data['convert_price_rate'] ) && ! WC()->cart->is_empty() ) {
+			$original = $this->original->get_cart_amounts( WC()->cart, (float) $data['convert_price_rate'] );
+			if ( abs( $original['charged_total'] - (float) $order->get_total() ) < 0.000001 ) {
+				$data['original'] = $original;
+			}
+		}
+
 		$data['version'] = alg_wc_pgbc()->version;
-		$this->set_order_data( wc_get_order( $order_id ), $data );
+		$this->set_order_data( $order, $data );
 		$this->clear_session_data();
 	}
 
@@ -637,13 +812,25 @@ class Alg_WC_PGBC_Convert {
 	/**
 	 * get_current_gateway.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   1.4.0
 	 *
 	 * @todo    (dev) Fallback #1: `if ( ! empty( $available_payment_gateways ) && in_array( $_REQUEST['payment_method'], $available_payment_gateways ) )`?
 	 * @todo    (dev) do we really need all fallbacks?
 	 */
 	function get_current_gateway() {
+
+		// Checkout block
+		if ( '' !== $this->blocks->gateway ) {
+			$this->last_known_current_gateway = $this->blocks->gateway;
+			return $this->blocks->gateway;
+		}
+
+		// WooCommerce PayPal Payments
+		if ( $this->is_ppcp_request() ) {
+			$this->last_known_current_gateway = $this->get_ppcp_request_gateway();
+			return $this->last_known_current_gateway;
+		}
 
 		// Get it from session
 		if ( function_exists( 'WC' ) && isset( WC()->session->chosen_payment_method ) && '' != ( $current_gateway = WC()->session->chosen_payment_method ) ) {
@@ -696,13 +883,56 @@ class Alg_WC_PGBC_Convert {
 	}
 
 	/**
+	 * pause.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function pause() {
+		$this->paused++;
+	}
+
+	/**
+	 * unpause.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function unpause() {
+		$this->paused = max( 0, $this->paused - 1 );
+	}
+
+	/**
+	 * is_admin_ajax.
+	 *
+	 * AJAX request from an admin page (e.g., "Add product" in an order). It has nothing to do with the cart of the admin.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @return  bool
+	 */
+	function is_admin_ajax() {
+		static $res;
+		if ( ! isset( $res ) ) {
+			$res = ( wp_doing_ajax() && is_admin() && 0 === strpos( (string) wp_get_raw_referer(), admin_url() ) );
+		}
+		return $res;
+	}
+
+	/**
 	 * do_convert.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   1.4.0
 	 */
 	function do_convert() {
-		return apply_filters( 'alg_wc_pgbc_convert_currency_do_convert', (
+
+		if ( $this->paused || $this->is_admin_ajax() ) {
+			return false;
+		}
+
+		return apply_filters( 'alg_wc_pgbc_convert_currency_do_convert', ( $this->blocks->route ? $this->blocks->do_convert() : (
 
 			// Checkout
 			is_checkout() ||
@@ -720,13 +950,9 @@ class Alg_WC_PGBC_Convert {
 			) ||
 
 			// "WooCommerce PayPal Payments" plugin
-			(
-				'yes' === get_option( 'alg_wc_pgbc_convert_currency_ppcp', 'no' ) &&
-				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- AJAX request from the "WooCommerce PayPal Payments" plugin.
-				isset( $_REQUEST['wc-ajax'] ) && 'ppc-create-order' === sanitize_text_field( wp_unslash( $_REQUEST['wc-ajax'] ) )
-			)
+			$this->is_ppcp_request()
 
-		) );
+		) ) );
 	}
 
 	/**

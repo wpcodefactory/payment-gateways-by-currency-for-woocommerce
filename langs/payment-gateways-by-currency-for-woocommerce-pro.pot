@@ -2,20 +2,21 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Gateway Currency for WooCommerce 4.1.8\n"
+"Project-Id-Version: Payment Gateway Currency for WooCommerce 4.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/payment-gateways-by-currency-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-23T12:17:00+00:00\n"
+"POT-Creation-Date: 2026-12-28T09:13:44+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: payment-gateways-by-currency-for-woocommerce-pro\n"
+"X-Domain: payment-gateways-by-currency-for-woocommerce\n"
 
 #. Plugin Name of the plugin
 #: payment-gateways-by-currency-for-woocommerce.php
+#: includes/settings/class-alg-wc-settings-pgbc.php:114
 msgid "Payment Gateway Currency for WooCommerce"
 msgstr ""
 
@@ -37,4 +38,1336 @@ msgstr ""
 #. Author URI of the plugin
 #: payment-gateways-by-currency-for-woocommerce.php
 msgid "https://wpfactory.com"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-blocks.php:305
+msgid "Payment gateway the prices are shown for."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-blocks.php:310
+msgid "Original total and converted total."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:102
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:310
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:82
+msgid "Original total"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:190
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:203
+msgid "Nonce verification failed. Please try again."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:225
+msgid "Order recalculated."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:226
+msgid "Order converted."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:227
+msgid "Order was not changed: its rate is the current one, or the payment gateway has other settings now."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:228
+msgid "Order was not changed: there is no conversion rate for its payment gateway."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:253
+msgid "Currency Conversion"
+msgstr ""
+
+#. translators: %s: currency pair, e.g. EURUSD.
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:302
+#, php-format
+msgid "Used %s rate"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:319
+msgid "shipping"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:322
+msgid "coupons"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:325
+msgid "fees"
+msgstr ""
+
+#. translators: %s: converted item type, e.g. shipping.
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:332
+#, php-format
+msgid "Convert %s"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:335
+msgid "Yes"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:335
+msgid "No"
+msgstr ""
+
+#. translators: %s: currency pair, e.g. EURUSD.
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:342
+#, php-format
+msgid "Current %s rate"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:346
+msgid "N/A"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:361
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:381
+msgid "There is no undo for this action. Are you sure?"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:362
+msgid "Recalculate with new rate"
+msgstr ""
+
+#. translators: %s: currency code, e.g. EUR.
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:376
+#, php-format
+msgid "Convert order to %s"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-backend.php:388
+msgid "No data."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:35
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:204
+msgid "Cart product price"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:36
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:160
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:181
+msgid "Cart product subtotal"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:37
+msgid "Cart subtotal"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:38
+msgid "Cart totals: Coupons"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:39
+msgid "Cart totals: Shipping"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:40
+msgid "Cart totals: Fees"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:41
+msgid "Cart totals: Taxes"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:42
+msgid "Cart total"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:43
+msgid "Cart totals: After order total"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:44
+msgid "Checkout: After order total"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:45
+msgid "Order product subtotal"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:46
+msgid "Order: Before subtotal"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:47
+msgid "Order subtotal"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:48
+msgid "Order totals: Discount"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:49
+msgid "Order totals: Shipping"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:50
+msgid "Order totals: Fees"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:51
+msgid "Order totals: Taxes"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:52
+msgid "Order total"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:53
+msgid "Email: After order details"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:54
+msgid "Single product summary"
+msgstr ""
+
+#. translators: %s: shortcodes list, e.g. [alg_wc_pgbc_product_price_table].
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:265
+#, php-format
+msgid "Shortcodes: %s."
+msgstr ""
+
+#. translators: %s: placeholders list, e.g. %convert_rate%.
+#. translators: %s: placeholders list, e.g. %order_total%.
+#: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:290
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:114
+#, php-format
+msgid "Placeholders: %s."
+msgstr ""
+
+#. translators: %1$s: total in the shop currency. %2$s: total in the currency of the payment gateway. %3$s: rate, e.g. 1 USD = 0.92 EUR.
+#: includes/class-alg-wc-pgbc-convert-info-frontend.php:171
+#, php-format
+msgid "Your total of %1$s is charged as %2$s (%3$s)."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend.php:217
+msgid "Gateway"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-info-frontend.php:217
+msgid "Price"
+msgstr ""
+
+#. translators: %1$s: old conversion rate. %2$s: new conversion rate.
+#: includes/class-alg-wc-pgbc-convert-prices.php:381
+#, php-format
+msgid "Order recalculated. Old rate: %1$s. New rate: %2$s."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-rates.php:214
+#: includes/class-alg-wc-pgbc-convert-rates.php:553
+msgid "European Central Bank (ECB)"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-rates.php:215
+#: includes/class-alg-wc-pgbc-convert-rates.php:525
+msgid "Fixer.io"
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/class-alg-wc-pgbc-convert-rates.php:244
+#, php-format
+msgid "Rates were not updated: the \"%s\" option is used."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-rates.php:245
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:162
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:180
+msgid "Get from plugin"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-rates.php:250
+msgid "Currency exchange rates updated."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-rates.php:256
+msgid "There are no rates to update: choose a currency for at least one payment gateway first."
+msgstr ""
+
+#. translators: %1$s: server name. %2$s: currency code, e.g. USD. %3$s: list of currency codes, e.g. DOP, VND.
+#: includes/class-alg-wc-pgbc-convert-rates.php:274
+#, php-format
+msgid "%1$s gave no rate from %2$s to %3$s. The rate was not changed: please check it."
+msgstr ""
+
+#. translators: %1$s: payment gateway title. %2$s: currency code.
+#: includes/class-alg-wc-pgbc-convert-rates.php:383
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#. translators: %1$s: list of payment gateways, e.g. PayPal (EUR). %2$s: currency code.
+#: includes/class-alg-wc-pgbc-convert-rates.php:390
+#, php-format
+msgid "No conversion rate: %1$s. Customers are charged in %2$s until you enter a rate."
+msgstr ""
+
+#. translators: %1$s: list of payment gateways. %2$s: currency code.
+#: includes/class-alg-wc-pgbc-convert-rates.php:394
+#, php-format
+msgid "Rate without a currency: %1$s. Prices are multiplied by the rate, but the currency is still %2$s. Choose a currency or remove the rate."
+msgstr ""
+
+#. translators: %s: time difference, e.g. 3 days.
+#: includes/class-alg-wc-pgbc-convert-rates.php:406
+#, php-format
+msgid "Rates are old: the last automatic update was %s ago."
+msgstr ""
+
+#: includes/class-alg-wc-pgbc-convert-rates.php:448
+msgid "You changed the currency of a payment gateway, so its old conversion rate was removed."
+msgstr ""
+
+#. translators: %1$s: server name. %2$s: error message.
+#: includes/class-alg-wc-pgbc-convert-rates.php:478
+#, php-format
+msgid "%1$s server data failed: %2$s"
+msgstr ""
+
+#. translators: %1$s: server name. %2$s: server response data.
+#: includes/class-alg-wc-pgbc-convert-rates.php:484
+#, php-format
+msgid "%1$s server data: %2$s"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc.php:184
+#: includes/class-alg-wc-pgbc.php:272
+msgid "Settings"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc.php:188
+msgid "Go Pro"
+msgstr ""
+
+#: includes/class-alg-wc-pgbc.php:232
+#: includes/class-alg-wc-pgbc.php:233
+#: includes/class-alg-wc-pgbc.php:270
+#: includes/settings/class-alg-wc-settings-pgbc.php:25
+msgid "Payment Gateway Currency"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:78
+msgid "No rounding"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:79
+msgid "End in .99, e.g. 12.99"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:80
+msgid "End in .95, e.g. 12.95"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:81
+msgid "To the nearest 0.05"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:82
+msgid "To the nearest 0.50"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:83
+msgid "To the nearest whole number"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:84
+msgid "To the nearest 10"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:85
+msgid "To the nearest 100"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:86
+msgid "To the nearest 1000"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:125
+msgid "Frankfurter (over 200 currencies)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:176
+#: includes/settings/class-alg-wc-settings-pgbc.php:279
+msgid "Margin (%)"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:177
+msgid "Added to the conversion rate, e.g., to cover exchange fees. With 3, a rate of 0.92 becomes 0.9476. Leave empty for no margin."
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:184
+#: includes/settings/class-alg-wc-settings-pgbc.php:280
+msgid "Round prices"
+msgstr ""
+
+#: includes/pro/class-alg-wc-pgbc-pro-rates.php:185
+msgid "Converted product prices are rounded. Shipping, fees, coupons and taxes are not."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:25
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:154
+msgid "Advanced"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:45
+msgid "Advanced Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:50
+msgid "Lock gateway on order payment"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:51
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:61
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:84
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:92
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:117
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:139
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:147
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:155
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:54
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:64
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:74
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:90
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:102
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:113
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:127
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:138
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:53
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:90
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:98
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:107
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:104
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:112
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:195
+msgid "Enable"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:52
+msgid "Locks payment gateway in \"My account > Orders > Pay\"."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:53
+msgid "I.e., customer won't be able to choose gateway different from what he selected on the checkout page."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:54
+msgid "Otherwise, if customer selects different gateway, converted prices and currency may not match the settings."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:60
+msgid "Recalculate cart"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:62
+msgid "Enable this if you are having issues with wrong amount and currency in mini-cart."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:68
+msgid "Current gateway fallbacks"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:69
+msgid "Fallbacks to be used, when it's not possible to get current payment gateway from the session."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:75
+msgid "HTTP request `payment_method` variable"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:76
+msgid "First available payment gateway"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:77
+msgid "Last known payment gateway"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:78
+msgid "Default payment gateway"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:82
+msgid "Force session start"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:83
+msgid "Enable this if conversion info is not being saved for the guests (i.e., not logged users)."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:90
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:101
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:152
+msgid "Cache prices"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:91
+msgid "Enable this if you are experiencing issues with price conversions, e.g., prices are converted twice."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:98
+msgid "Cache product ID"
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:100
+#, php-format
+msgid "Change this, if you are experiencing issues with price conversions, even after enabling the \"%s\" option."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:102
+msgid "With \"Product ID\" only, the same product at two prices (e.g., with add-ons) is charged at the first price."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:108
+msgid "Product ID and price (recommended)"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:109
+msgid "Product ID"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:110
+msgid "Product ID and product data"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:111
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:155
+msgid "Product ID and product changes"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:115
+msgid "Fix RTL currencies"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:116
+msgid "Enable this if you are experiencing issues with right-to-left (RTL) currency symbols not displaying correctly."
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:123
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:132
+msgid "Rate step"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:129
+msgid "Enter as text"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:130
+msgid "Enter rate as text instead of as number."
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:132
+#, php-format
+msgid "\"%s\" option will be ignored."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:138
+msgid "Check single product page"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:140
+msgid "Enable this if you are experiencing issues when prices are converted on the single product pages."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:146
+msgid "Check shop currency"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:148
+msgid "Enable this to check if shop currency has not already been changed (e.g., by some other plugin)."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:154
+msgid "Debug"
+msgstr ""
+
+#. translators: %1$s: log file name. %2$s: logs page link.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:157
+#, php-format
+msgid "This will add %1$s log to %2$s."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-advanced.php:160
+msgid "WooCommerce > Status > Logs"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:25
+msgid "Compatibility"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:48
+msgid "Compatibility Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:53
+msgid "Always show PayPal"
+msgstr ""
+
+#. translators: %s: gateway name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:56
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:66
+#, php-format
+msgid "Show %s gateway for all currencies."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:63
+msgid "Always show PayFast"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:73
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:78
+msgid "WooCommerce PayPal Checkout Gateway"
+msgstr ""
+
+#. translators: %s: plugin link.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:76
+#, php-format
+msgid "Enables compatibility with the %s plugin, when using e.g., PayPal Checkout buttons on the single product page."
+msgstr ""
+
+#. translators: %1$s: option name. %2$s: settings section link.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:80
+#, php-format
+msgid "Please note that \"%1$s\" option in %2$s section must be enabled as well."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:81
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:147
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:118
+msgid "Convert on AJAX"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:83
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:149
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:27
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:124
+msgid "General"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:89
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:94
+msgid "WooCommerce PayPal Payments"
+msgstr ""
+
+#. translators: %s: plugin link.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:92
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:104
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:116
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:129
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:140
+#, php-format
+msgid "Enables compatibility with the %s plugin."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:95
+msgid "If you use its other methods too (e.g., cards), set the same currency for them."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:101
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:106
+msgid "PayPal for WooCommerce by Angell EYE"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:112
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:118
+msgid "Payment Plugins for PayPal WooCommerce by Payment Plugins"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:126
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:131
+msgid "YITH WooCommerce Account Funds Premium"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:137
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:142
+msgid "YITH WooCommerce Product Add-Ons"
+msgstr ""
+
+#. translators: %s: list of recommended settings.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:144
+#, php-format
+msgid "Recommended additional settings:<br>%s"
+msgstr ""
+
+#. translators: %1$s: option name. %2$s: settings section link.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:146
+#, php-format
+msgid "Disable the \"%1$s\" option in the %2$s section."
+msgstr ""
+
+#. translators: %1$s: option name. %2$s: settings section link. %3$s: option value.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:151
+#, php-format
+msgid "Set the \"%1$s\" option in the %2$s section to \"%3$s\"."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:161
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:166
+msgid "WooCommerce Subscriptions"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:162
+msgid "Recalculate renewal orders"
+msgstr ""
+
+#. translators: %s: plugin link.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:164
+#, php-format
+msgid "When %s renewal order is created, recalculate it according to the current currency exchange rates."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:167
+msgid "Please note that this will work only if renewal's <strong>parent order</strong> was initially converted with our plugin since v2.0.0 (03/06/2021)."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:168
+msgid "This will remove \"Recalculate with new rate\" from order meta box."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:50
+msgid "General Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:55
+msgid "Convert"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:56
+msgid "Shipping price"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:63
+msgid "Free shipping min amount"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:70
+msgid "Coupon amounts (\"Fixed cart/product discount\" coupons only)"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:77
+msgid "Coupon minimum spend"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:84
+msgid "Coupon maximum spend"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:91
+msgid "Cart fees"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:98
+msgid "Percentage shipping"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:99
+msgid "Convert only once"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:100
+msgid "For \"Flat rate\" costs that are a percentage of the cart, e.g., [fee percent=\"10\"]. If disabled, they are converted twice, so customers pay too little or too much."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:106
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:124
+msgid "Convert on"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:112
+msgid "Cart and checkout"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:113
+msgid "Checkout only"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:114
+msgid "After checkout (i.e., on \"thank you\" page and in final order)"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:119
+msgid "This will convert prices or currencies on AJAX e.g., in mini-cart."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:128
+msgid "Convert on languages"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:129
+msgid "This will convert prices or currencies on selected WPML/Polylang languages only."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:130
+msgid "Leave empty to convert on all languages."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:156
+msgid "Automatic Currency Exchange Rates Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:157
+msgid "This section allows you to automatically update currency exchange rates from the selected server or plugin."
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:164
+#, php-format
+msgid "This will override the \"%s\" option."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:165
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:177
+msgid "Update periodically from server"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:171
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:193
+msgid "Disabled"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:172
+msgid "WooCommerce Multilingual (WPML) > Multi-currency"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:173
+msgid "inactive"
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:179
+#, php-format
+msgid "This will be ignored if \"%s\" option is enabled."
+msgstr ""
+
+#. translators: %1$s: action scheduler page URL. %2$s: action name. %3$s: next scheduled date and time.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:183
+#, php-format
+msgid "Next update is <a href=\"%1$s\" target=\"_blank\" title=\"%2$s\">scheduled</a> on %3$s."
+msgstr ""
+
+#. translators: %s: action name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:186
+#, php-format
+msgid "Action name: %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:194
+msgid "Enabled"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:198
+msgid "Interval (in seconds)"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:205
+msgid "Server"
+msgstr ""
+
+#. translators: %1$s: constant name. %2$s: file name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:207
+#, php-format
+msgid "You have defined your key as %1$s constant in %2$s file."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:209
+msgid "The European Central Bank has rates for the euro and about 30 other currencies."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:220
+msgid "Server key"
+msgstr ""
+
+#. translators: %s: server website URL.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:224
+#, php-format
+msgid "Get your free API key at %s."
+msgstr ""
+
+#. translators: %1$s: constant name. %2$s: file name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:227
+#, php-format
+msgid "You can also define your key as %1$s constant in %2$s file."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:239
+msgid "URL"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:253
+msgid "Multiplier"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:254
+msgid "Ignored if zero."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:261
+msgid "Update now from server"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:262
+msgid "Update all rates now"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:263
+msgid "Check the box and save changes to update."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:27
+msgid "Admin"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:47
+msgid "Admin Options"
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:52
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:64
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:74
+msgid "Order page"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:54
+msgid "This will display used conversion rate etc. in meta box on admin edit order page."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:61
+msgid "Add recalculate button"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:62
+msgid "This will add \"Recalculate with new rate\" button to the meta box."
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:64
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:74
+#, php-format
+msgid "\"%s\" option must be enabled."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:71
+msgid "Add convert button"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:72
+msgid "This will add \"Convert order\" button to the meta box."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:81
+msgid "Orders list"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:83
+msgid "This will add original (i.e., unconverted) order total column to the \"Orders\" list."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:89
+msgid "Number of decimals in admin"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:91
+msgid "Apply the number of decimals in admin as well."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:97
+msgid "Currency symbol in admin"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:99
+msgid "Replace currency symbol in admin as well."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:105
+msgid "Order total in admin"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:106
+msgid "Custom admin order total format."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:133
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:137
+msgid "WooCommerce Analytics"
+msgstr ""
+
+#. translators: %s: WooCommerce Analytics page link.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:135
+#, php-format
+msgid "Options regarding the %s."
+msgstr ""
+
+#. translators: %s: analytics cache tools page URL.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:141
+#, php-format
+msgid "If you can't see the values refreshed or have issues with the analytics page, please try to <a href=\"%s\">clear analytics cache</a>."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:147
+msgid "Orders and Revenue"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:148
+msgid "Recalculate values from the orders and revenue tabs based on the conversion rate"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:27
+msgid "Info"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:78
+msgid "Select all"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:79
+msgid "Deselect all"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:81
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:85
+msgid "Cart"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:82
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:87
+msgid "AJAX"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:86
+msgid "Checkout"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:98
+msgid "Frontend Info Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:103
+msgid "Original total at checkout"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:105
+msgid "Shows one line under the order total, e.g., \"Your total of $100.00 USD is charged as 92.00 EUR (1 USD = 0.92 EUR)\". For the classic checkout, and for the Cart and Checkout blocks."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:111
+msgid "Frontend info"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:113
+msgid "This will display used conversion rate, etc. in cart, checkout, order details, etc. on frontend and in emails."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:114
+msgid "The Cart and Checkout blocks show only the original total line above."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:120
+msgid "Positions"
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:123
+#, php-format
+msgid "This is affected by the \"%s\" option."
+msgstr ""
+
+#. translators: %1$s: option name. %2$s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:126
+#, php-format
+msgid "Save changes after you add positions here - new options will be added to the \"%1$s\" and \"%2$s\" options below."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:127
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:139
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:221
+msgid "Templates"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:127
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:178
+msgid "Exceptions"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:141
+msgid "Select positions for which you want to set custom templates."
+msgstr ""
+
+#. translators: %1$s: section name. %2$s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:143
+#, php-format
+msgid "Save changes after you add positions here - new options will be added to the \"%1$s\" section and \"%2$s\" option below."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:144
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:163
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:218
+msgid "Custom Templates"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:144
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:157
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:222
+msgid "Extra templates"
+msgstr ""
+
+#. translators: %s: position name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:159
+#, php-format
+msgid "Some positions (e.g., \"%s\") will be shown on multiple pages. Here you can set different templates for selected pages. Please note that all positions are listed here, even those that are not displayed on the selected page."
+msgstr ""
+
+#. translators: %s: section name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:162
+#, php-format
+msgid "Save changes after you add positions here - new settings fields will be added to the \"%s\" section below."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:164
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:182
+msgid "e.g., mini-cart"
+msgstr ""
+
+#. translators: %s: position name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:180
+#, php-format
+msgid "Some positions (e.g., \"%s\") will be shown on multiple pages. Here you can exclude selected positions from selected pages. Please note that all positions are listed here, even those that are not displayed on the selected page."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:194
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:199
+msgid "WooCommerce Dynamic Pricing & Discounts"
+msgstr ""
+
+#. translators: %1$s: plugin link. %2$s: plugin author.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:197
+#, php-format
+msgid "Compatibility option for the %1$s (by %2$s) plugin."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:201
+msgid "RightPress"
+msgstr ""
+
+#. translators: %s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:203
+#, php-format
+msgid "Disables \"%s\" display by the plugin."
+msgstr ""
+
+#. translators: %1$s: option name. %2$s: option name.
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:220
+#, php-format
+msgid "Select some \"%1$s\" (and optionally \"%2$s\") and save changes - new settings fields will be added here."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:25
+msgid "Convert Currency"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:74
+msgid "Convert Currency Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:79
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:107
+msgid "Convert currency"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:80
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:47
+msgid "Enable section"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:81
+msgid "The cart is converted to the currency of the selected payment gateway, by the rates below."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:113
+msgid "No changes"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:118
+msgid "Conversion rate"
+msgstr ""
+
+#. translators: %1$s: shop currency code. %2$s: currency code of the payment gateway.
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:121
+#, php-format
+msgid "How much is 1 %1$s in %2$s. Without a rate, customers pay in %1$s."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:130
+msgid "Currency symbol"
+msgstr ""
+
+#. translators: %s: default currency symbol.
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:133
+#, php-format
+msgid "Leave empty for the default symbol (%s)."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:142
+msgid "Number of decimals"
+msgstr ""
+
+#. translators: %d: default number of decimals.
+#: includes/settings/class-alg-wc-pgbc-settings-convert.php:145
+#, php-format
+msgid "Leave empty for the default number of decimals (%d)."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:25
+msgid "Restrict Currency"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:41
+msgid "Restrict Currency Options"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:46
+msgid "Restrict currency"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:48
+msgid "Set allowed currencies for payment gateways to show up."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:72
+msgid "Allowed currencies"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:73
+msgid "Payment gateway will be available ONLY for selected currencies."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:74
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:87
+msgid "If set empty - option is ignored."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:81
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:94
+msgid "Select currencies..."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:85
+msgid "Denied currencies"
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-restrict.php:86
+msgid "Payment gateway will be NOT available for selected currencies."
+msgstr ""
+
+#. translators: %s: list of allowed currencies.
+#: includes/settings/class-alg-wc-pgbc-settings-section.php:75
+#, php-format
+msgid "From your available currencies, PayPal allows only these: %s."
+msgstr ""
+
+#. translators: %s: plugin link.
+#: includes/settings/class-alg-wc-pgbc-settings-section.php:87
+#, php-format
+msgid "You will need %s plugin to set options for this payment gateway."
+msgstr ""
+
+#. Translators: %s: Version number.
+#: includes/settings/class-alg-wc-settings-pgbc.php:118
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:123
+msgid "Documentation"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:124
+msgid "Support"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:127
+msgid "Settings sections"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:251
+msgid "All payment gateways, e.g. Stripe, cards and local methods"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:252
+msgid "Automatic rates for over 200 currencies, also DOP, VND, EGP and AED"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:253
+msgid "Margin for each payment gateway, to cover exchange fees"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:254
+msgid "Price rounding, e.g. 12.99 or whole numbers"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:257
+msgid "Do more with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:259
+msgid "Get the Pro version"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:276
+msgid "Rates and Prices"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:277
+msgid "You will need the Pro version for these options."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:279
+msgid "For each payment gateway. With 3, a rate of 0.92 becomes 0.9476."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:280
+msgid "For each payment gateway, e.g. prices that end in .99, or whole numbers."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:281
+msgid "More currencies"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:281
+msgid "Automatic rates for over 200 currencies, also DOP, VND, EGP and AED."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:300
+msgid "Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:305
+msgid "Unlock with Pro"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:332
+msgid "Reset Settings"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:337
+msgid "Reset section settings"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:338
+msgid "Reset"
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:339
+msgid "Check the box and save changes to reset."
+msgstr ""
+
+#: includes/settings/class-alg-wc-settings-pgbc.php:376
+#: includes/settings/class-alg-wc-settings-pgbc.php:391
+msgid "Your settings have been reset."
 msgstr ""

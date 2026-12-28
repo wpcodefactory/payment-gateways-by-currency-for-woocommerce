@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert - Advanced Section Settings
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   3.0.0
  *
  * @author  Algoritmika Ltd.
@@ -29,7 +29,7 @@ class Alg_WC_PGBC_Settings_Convert_Advanced extends Alg_WC_PGBC_Settings_Section
 	/**
 	 * get_settings.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   3.0.0
 	 *
 	 * @todo    (desc) double conversion + AJAX
@@ -42,7 +42,7 @@ class Alg_WC_PGBC_Settings_Convert_Advanced extends Alg_WC_PGBC_Settings_Section
 	function get_settings() {
 		$settings = array(
 			array(
-				'title'    => __( 'Convert Currency', 'payment-gateways-by-currency-for-woocommerce' ) . ': ' . __( 'Advanced Options', 'payment-gateways-by-currency-for-woocommerce' ),
+				'title'    => __( 'Advanced Options', 'payment-gateways-by-currency-for-woocommerce' ),
 				'type'     => 'title',
 				'id'       => 'alg_wc_pgbc_convert_currency_advanced_options',
 			),
@@ -98,12 +98,14 @@ class Alg_WC_PGBC_Settings_Convert_Advanced extends Alg_WC_PGBC_Settings_Section
 				'desc'     => __( 'Cache product ID', 'payment-gateways-by-currency-for-woocommerce' ),
 				/* translators: %s: option name. */
 				'desc_tip' => sprintf( __( 'Change this, if you are experiencing issues with price conversions, even after enabling the "%s" option.', 'payment-gateways-by-currency-for-woocommerce' ),
-					__( 'Cache prices', 'payment-gateways-by-currency-for-woocommerce' ) ),
+					__( 'Cache prices', 'payment-gateways-by-currency-for-woocommerce' ) ) . ' ' .
+					__( 'With "Product ID" only, the same product at two prices (e.g., with add-ons) is charged at the first price.', 'payment-gateways-by-currency-for-woocommerce' ),
 				'id'       => 'alg_wc_pgbc_convert_currency_cache_product_id',
 				'default'  => 'product_id',
 				'type'     => 'select',
 				'class'    => 'chosen_select',
 				'options'  => array(
+					'product_id_and_price'   => __( 'Product ID and price (recommended)', 'payment-gateways-by-currency-for-woocommerce' ),
 					'product_id'             => __( 'Product ID', 'payment-gateways-by-currency-for-woocommerce' ),
 					'product_id_and_data'    => __( 'Product ID and product data', 'payment-gateways-by-currency-for-woocommerce' ),
 					'product_id_and_changes' => __( 'Product ID and product changes', 'payment-gateways-by-currency-for-woocommerce' ),

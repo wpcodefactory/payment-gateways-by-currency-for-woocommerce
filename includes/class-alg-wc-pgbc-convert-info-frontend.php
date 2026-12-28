@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert - Info Frontend Class
  *
- * @version 4.1.7
+ * @version 4.2.0
  * @since   2.0.0
  *
  * @author  Algoritmika Ltd.
@@ -31,9 +31,17 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 	public $converter;
 
 	/**
+	 * is_email.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	public $is_email = false;
+
+	/**
 	 * Constructor.
 	 *
-	 * @version 3.0.0
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (dev) subtotal hash + no ajax?
@@ -52,7 +60,16 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 
 		if ( 'yes' === get_option( 'alg_wc_pgbc_convert_currency_enabled', 'no' ) ) {
 
+			// "Your total of 100 USD is charged as 92 EUR"
+			if ( 'yes' === get_option( 'alg_wc_pgbc_convert_currency_charge_line', 'no' ) ) {
+				add_action( 'woocommerce_review_order_after_order_total', array( $this, 'charge_line' ), PHP_INT_MAX );
+			}
+
 			if ( 'yes' === get_option( 'alg_wc_pgbc_convert_currency_show_info', 'no' ) ) {
+
+				// Emails are also sent from admin, by webhooks, etc.
+				add_action( 'woocommerce_email_order_details', array( $this, 'email_start' ), -PHP_INT_MAX );
+				add_action( 'woocommerce_email_order_details', array( $this, 'email_end' ), PHP_INT_MAX );
 
 				// Positions hooks
 				$hooks = get_option( 'alg_wc_pgbc_convert_currency_info_hooks', $this->positions->get_default() );
@@ -99,9 +116,93 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 	}
 
 	/**
+	 * email_start.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function email_start() {
+		$this->is_email = true;
+	}
+
+	/**
+	 * email_end.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function email_end() {
+		$this->is_email = false;
+	}
+
+	/**
+	 * get_charge_line_text.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 *
+	 * @return  string Plain text, empty if the cart is not converted.
+	 */
+	function get_charge_line_text() {
+		$converter = $this->get_converter();
+		$gateway   = $converter->get_current_gateway();
+		if (
+			'yes' !== get_option( 'alg_wc_pgbc_convert_currency_charge_line', 'no' ) ||
+			! WC()->cart || WC()->cart->is_empty() || ! $converter->do_convert() || ! $converter->is_gateway_converted( $gateway ) ||
+			false === ( $rate = $converter->rates->get_gateway_rate( $gateway ) )
+		) {
+			return '';
+		}
+		$from = get_option( 'woocommerce_currency' );
+		$to   = $converter->get_gateway_currency( $gateway );
+		if ( $from === $to ) {
+			return '';
+		}
+		$original  = $converter->original->get_cart_amounts( WC()->cart, (float) $rate );
+		$converter->pause();
+		$original_total = wc_price( $original['total'], array( 'currency' => $from ) );
+		$converter->unpause();
+		// Small rates are easier to read the other way round
+		$rate_text = ( $rate < 0.1 ?
+			sprintf( '1 %s = %s %s', $to, $this->format_rate( 1 / $rate ), $from ) :
+			sprintf( '1 %s = %s %s', $from, $this->format_rate( $rate ), $to ) );
+		return trim( html_entity_decode( wp_strip_all_tags( sprintf(
+			/* translators: %1$s: total in the shop currency. %2$s: total in the currency of the payment gateway. %3$s: rate, e.g. 1 USD = 0.92 EUR. */
+			__( 'Your total of %1$s is charged as %2$s (%3$s).', 'payment-gateways-by-currency-for-woocommerce' ),
+			$original_total . ' ' . $from,
+			wc_price( $original['charged_total'] ) . ' ' . $to,
+			$rate_text
+		) ), ENT_QUOTES, 'UTF-8' ) );
+	}
+
+	/**
+	 * format_rate.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function format_rate( $rate ) {
+		$decimals = ( $rate >= 100 ? 2 : 4 );
+		$res      = number_format( (float) $rate, $decimals, wc_get_price_decimal_separator(), wc_get_price_thousand_separator() );
+		return rtrim( rtrim( $res, '0' ), wc_get_price_decimal_separator() );
+	}
+
+	/**
+	 * charge_line.
+	 *
+	 * @version 4.2.0
+	 * @since   4.2.0
+	 */
+	function charge_line() {
+		if ( '' !== ( $text = $this->get_charge_line_text() ) ) {
+			echo '<tr class="alg-wc-pgbc-charge-line"><td colspan="2"><small>' . esc_html( $text ) . '</small></td></tr>';
+		}
+	}
+
+	/**
 	 * product_price_table.
 	 *
-	 * @version 4.1.7
+	 * @version 4.2.0
 	 * @since   3.0.0
 	 *
 	 * @todo    (dev) move to a separate file
@@ -123,8 +224,9 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 			global $product;
 		}
 		if ( $product && is_a( $product, 'WC_Product' ) && ( $price = $product->get_price() ) && ! empty( $price ) ) {
-			$price = $this->get_converter()->prices->prepare_price( $price );
-			$rows  = array();
+			$raw_price = $price;
+			$price     = $this->get_converter()->prices->prepare_price( $price );
+			$rows      = array();
 			foreach ( WC()->payment_gateways->get_available_payment_gateways() as $gateway => $gateway_data ) {
 				if ( false !== ( $rate = $this->get_converter()->rates->get_gateway_rate( $gateway ) ) ) {
 					$currency = $this->get_converter()->get_gateway_currency( $gateway );
@@ -135,7 +237,7 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 						'%gateway_currency%'       => esc_html( $currency ),
 						'%shop_currency%'          => esc_html( get_option( 'woocommerce_currency' ) ),
 						'%product_original_price%' => $this->wc_price( $price ),
-						'%product_price%'          => $this->wc_price( ( $price * $rate ), array( 'currency' => $currency ) ),
+						'%product_price%'          => $this->wc_price( $this->get_converter()->prices->convert_product_amount( $raw_price, $gateway ), array( 'currency' => $currency ) ),
 					);
 					$rows[] = str_replace( array_keys( $placeholders ), $placeholders, $atts['row'] );
 				}
@@ -312,7 +414,7 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 	/**
 	 * order_total.
 	 *
-	 * @version 3.6.0
+	 * @version 4.2.0
 	 * @since   3.0.0
 	 *
 	 * @see     https://github.com/woocommerce/woocommerce/blob/5.5.1/includes/abstracts/abstract-wc-order.php#L1909
@@ -322,7 +424,8 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 		if ( empty( $placeholders['%convert_rate%'] ) || ! isset( $placeholders['%shop_currency%'] ) ) {
 			return $value;
 		}
-		$unconverted_price = $this->get_unconverted_price_html( $order->get_total(), $placeholders );
+		$original_total    = $this->get_converter()->original->get_order_total( $order, $this->get_converter()->get_order_data( $order ) );
+		$unconverted_price = $this->wc_price( $original_total, array( 'currency' => $placeholders['%shop_currency%'] ) );
 		return $this->get_output( array_merge( $placeholders, array( '%price%' => $value, '%unconverted_price%' => $unconverted_price ) ) );
 	}
 
@@ -470,7 +573,7 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 	/**
 	 * cart_total.
 	 *
-	 * @version 3.3.0
+	 * @version 4.2.0
 	 * @since   3.0.0
 	 *
 	 * @see     https://github.com/woocommerce/woocommerce/blob/5.5.1/includes/class-wc-cart.php#L289
@@ -482,7 +585,8 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 		if ( empty( $placeholders['%convert_rate%'] ) || ! isset( $placeholders['%shop_currency%'] ) ) {
 			return $_cart_total;
 		}
-		$cart_total = $this->wc_price( WC()->cart->get_total( 'edit' ) / $placeholders['%convert_rate%'], array( 'currency' => $placeholders['%shop_currency%'] ) );
+		$original   = $this->get_converter()->original->get_cart_amounts( WC()->cart, (float) $placeholders['%convert_rate%'] );
+		$cart_total = $this->wc_price( $original['total'], array( 'currency' => $placeholders['%shop_currency%'] ) );
 		return $this->get_output( array_merge( $placeholders, array( '%price%' => $_cart_total, '%unconverted_price%' => $cart_total ) ) );
 	}
 
@@ -648,7 +752,7 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 	/**
 	 * get_placeholders.
 	 *
-	 * @version 3.6.0
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (feature) "Order total" **backend** position (i.e., in admin orders list) (maybe in "Convert Currency: Admin Options > Order total in admin" option?)
@@ -663,7 +767,7 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 	 */
 	function get_placeholders( $data, $position = false ) {
 		// Check "convert on"
-		if ( ! $this->get_converter()->do_convert() ) {
+		if ( ! $this->is_email && ! $this->get_converter()->do_convert() ) {
 			return array();
 		}
 		// Check position exceptions
@@ -677,7 +781,7 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 			( 1 != $data['convert_price_rate'] || $data['convert_price_currency'] != $data['shop_currency'] )
 		) {
 			foreach ( $data as $key => $value ) {
-				$placeholders[ "%{$key}%" ] = ( ! is_array( $value ) ? $value : implode( ', ', $value ) );
+				$placeholders[ "%{$key}%" ] = ( is_scalar( $value ) ? $value : ( is_array( $value ) ? implode( ', ', array_filter( $value, 'is_scalar' ) ) : '' ) );
 			}
 			// Aliases
 			$placeholders['%convert_rate%']     = $data['convert_price_rate'];

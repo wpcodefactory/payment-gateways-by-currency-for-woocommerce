@@ -2,7 +2,7 @@
 /**
  * Payment Gateway Currency for WooCommerce - Convert - General Section Settings
  *
- * @version 4.1.6
+ * @version 4.2.0
  * @since   2.0.0
  *
  * @author  Algoritmika Ltd.
@@ -31,7 +31,7 @@ class Alg_WC_PGBC_Settings_Convert_General extends Alg_WC_PGBC_Settings_Section 
 	/**
 	 * get_settings.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.0
 	 * @since   2.0.0
 	 *
 	 * @todo    (desc) `alg_wc_pgbc_convert_currency_auto_rates_now`: remove `title`?
@@ -47,7 +47,7 @@ class Alg_WC_PGBC_Settings_Convert_General extends Alg_WC_PGBC_Settings_Section 
 
 		$general_settings = array(
 			array(
-				'title'    => __( 'Convert Currency', 'payment-gateways-by-currency-for-woocommerce' ) . ': ' . __( 'General Options', 'payment-gateways-by-currency-for-woocommerce' ),
+				'title'    => __( 'General Options', 'payment-gateways-by-currency-for-woocommerce' ),
 				'type'     => 'title',
 				'id'       => 'alg_wc_pgbc_convert_currency_general_options',
 			),
@@ -95,6 +95,14 @@ class Alg_WC_PGBC_Settings_Convert_General extends Alg_WC_PGBC_Settings_Section 
 				'checkboxgroup' => 'end',
 			),
 			array(
+				'title'    => __( 'Percentage shipping', 'payment-gateways-by-currency-for-woocommerce' ),
+				'desc'     => __( 'Convert only once', 'payment-gateways-by-currency-for-woocommerce' ),
+				'desc_tip' => __( 'For "Flat rate" costs that are a percentage of the cart, e.g., [fee percent="10"]. If disabled, they are converted twice, so customers pay too little or too much.', 'payment-gateways-by-currency-for-woocommerce' ),
+				'id'       => 'alg_wc_pgbc_convert_currency_shipping_percent_once',
+				'default'  => 'no',
+				'type'     => 'checkbox',
+			),
+			array(
 				'title'    => __( 'Convert on', 'payment-gateways-by-currency-for-woocommerce' ),
 				'id'       => 'alg_wc_pgbc_convert_currency_on_checkout', // mislabelled, should be e.g., `alg_wc_pgbc_convert_currency_scope`
 				'default'  => 'yes',
@@ -139,10 +147,7 @@ class Alg_WC_PGBC_Settings_Convert_General extends Alg_WC_PGBC_Settings_Section 
 			as_next_scheduled_action( alg_wc_pgbc()->core->convert->rates->action, array( get_option( 'alg_wc_pgbc_convert_currency_auto_rates_interval', HOUR_IN_SECONDS ) ) ) : false );
 		$server              = get_option( 'alg_wc_pgbc_convert_currency_auto_rates_server', 'ecb' );
 		$server_key_constant = 'ALG_WC_PGBC_API_KEY_' . strtoupper( $server );
-		$servers             = array(
-			'ecb'   => __( 'European Central Bank (ECB)', 'payment-gateways-by-currency-for-woocommerce' ),
-			'fixer' => __( 'Fixer.io', 'payment-gateways-by-currency-for-woocommerce' ),
-		);
+		$servers             = alg_wc_pgbc()->core->convert->rates->get_servers();
 		$server_links        = array(
 			'fixer' => 'https://fixer.io/',
 		);
@@ -201,6 +206,7 @@ class Alg_WC_PGBC_Settings_Convert_General extends Alg_WC_PGBC_Settings_Section 
 					/* translators: %1$s: constant name. %2$s: file name. */
 					'<br>' . sprintf( __( 'You have defined your key as %1$s constant in %2$s file.', 'payment-gateways-by-currency-for-woocommerce' ),
 						'<code>' . $server_key_constant . '</code>', '<code>' . 'wp-config.php' . '</code>' ) ),
+				'desc_tip' => __( 'The European Central Bank has rates for the euro and about 30 other currencies.', 'payment-gateways-by-currency-for-woocommerce' ),
 				'id'       => 'alg_wc_pgbc_convert_currency_auto_rates_server',
 				'default'  => 'ecb',
 				'type'     => 'select',
@@ -236,8 +242,8 @@ class Alg_WC_PGBC_Settings_Convert_General extends Alg_WC_PGBC_Settings_Section 
 					'type'     => 'select',
 					'class'    => 'chosen_select',
 					'options'  => array(
-						'fixer'    => 'http://data.fixer.io/api/latest',
-						'apilayer' => 'http://api.apilayer.com/fixer/latest',
+						'fixer'    => 'https://data.fixer.io/api/latest',
+						'apilayer' => 'https://api.apilayer.com/fixer/latest',
 					),
 				),
 			) );

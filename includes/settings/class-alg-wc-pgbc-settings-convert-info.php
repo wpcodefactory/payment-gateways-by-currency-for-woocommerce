@@ -102,7 +102,8 @@ class Alg_WC_PGBC_Settings_Convert_Info extends Alg_WC_PGBC_Settings_Section {
 			array(
 				'title'    => __( 'Original total at checkout', 'payment-gateways-by-currency-for-woocommerce' ),
 				'desc'     => __( 'Enable', 'payment-gateways-by-currency-for-woocommerce' ),
-				'desc_tip' => __( 'Shows one line under the order total, e.g., "Your total of $100.00 USD is charged as 92.00 EUR (1 USD = 0.92 EUR)". For the classic checkout, and for the Cart and Checkout blocks.', 'payment-gateways-by-currency-for-woocommerce' ),
+				'desc_tip' => __( 'Shows one line under the order total, e.g., "Your total of $100.00 USD is charged as 92.00 EUR (1 USD = 0.92 EUR)". For the classic checkout, and for the Cart and Checkout blocks.', 'payment-gateways-by-currency-for-woocommerce' ) . ' ' .
+					__( 'Not shown if "Convert on" is set to "After checkout".', 'payment-gateways-by-currency-for-woocommerce' ),
 				'id'       => 'alg_wc_pgbc_convert_currency_charge_line',
 				'default'  => 'no',
 				'type'     => 'checkbox',

@@ -345,7 +345,7 @@ class Alg_WC_PGBC_Convert_Prices {
 	/**
 	 * calculate_order.
 	 *
-	 * @version 4.1.6
+	 * @version 4.2.1
 	 * @since   3.2.0
 	 */
 	function calculate_order( $order, $convert_options, $old_rate, $new_rate ) {
@@ -354,7 +354,7 @@ class Alg_WC_PGBC_Convert_Prices {
 		$item_types = array_keys( array_filter( array(
 			'line_item' => true,
 			'shipping'  => $convert_options['shipping'],
-			'coupon'    => $convert_options['coupon'],
+			'coupon'    => true, // The discount is a part of the product totals, so it always changes with them.
 			'fee'       => $convert_options['cart_fee'],
 		) ) );
 
@@ -367,6 +367,11 @@ class Alg_WC_PGBC_Convert_Prices {
 			}
 			if ( is_callable( array( $item, 'get_total' ) ) ) {
 				$item->set_total(    $item->get_total()    / $old_rate * $new_rate );
+				$is_changed = true;
+			}
+			if ( is_callable( array( $item, 'get_discount' ) ) ) {
+				$item->set_discount(     (float) $item->get_discount()     / $old_rate * $new_rate );
+				$item->set_discount_tax( (float) $item->get_discount_tax() / $old_rate * $new_rate );
 				$is_changed = true;
 			}
 			if ( $is_changed ) {

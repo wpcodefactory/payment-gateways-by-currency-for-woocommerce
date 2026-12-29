@@ -3,7 +3,7 @@ Contributors: wpcodefactory, anbinder, karzin, omardabbas
 Tags: woocommerce, payment gateway, payment method, currency, multi-currency
 Requires at least: 5.0
 Tested up to: 7.2
-Stable tag: 4.2.0
+Stable tag: 4.2.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -108,6 +108,14 @@ This plugin can fetch currency exchange rates from the following third-party ser
 2. Convert currencies.
 
 == Changelog ==
+
+= 4.2.1 - 29/12/2026 =
+* Fix - Checkout block: if a payment method is already selected when the page opens, totals are shown in its currency at once.
+* Fix - "Original total at checkout" is not shown if "Convert on" is set to "After checkout" (amounts in it were wrong).
+* Fix - "First available payment gateway" fallback did not work.
+* Fix - "Convert Currency" and "Restrict Currency" used together: selecting a converted payment gateway does not hide it, or other gateways allowed for the shop currency.
+* Fix - Reset on the "Convert Currency" tab does not switch off PayPal compatibility options.
+* Fix - "Recalculate" and "Convert" order buttons also convert the coupon amounts in the order.
 
 = 4.2.0 - 28/12/2026 =
 * Feature - Cart and Checkout blocks: prices and currency are now converted there as well.

@@ -364,7 +364,8 @@ class Alg_WC_Settings_Payment_Gateways_by_Currency extends WC_Settings_Page {
 				}
 			}
 			foreach ( $this->get_settings() as $value ) {
-				if ( isset( $value['id'] ) ) {
+				// The ID of a card can be the same as an option from another section, e.g., `alg_wc_pgbc_convert_currency_ppcp`.
+				if ( isset( $value['id'] ) && ( ! isset( $value['type'] ) || ! in_array( $value['type'], array( 'title', 'sectionend' ), true ) ) ) {
 					$id = explode( '[', $value['id'] );
 					delete_option( $id[0] );
 				}

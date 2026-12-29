@@ -3,7 +3,7 @@
  *
  * Tells the server which payment method is selected, and shows the original total.
  *
- * @version 4.2.0
+ * @version 4.2.1
  * @since   4.2.0
  *
  * @author WPFactory
@@ -56,10 +56,12 @@
 		if ( ! method || method === lastSent || ! cart ) {
 			return;
 		}
-		lastSent = method;
-
 		data = ( cart.getCartData().extensions || {} )[ namespace ];
-		if ( ! data || data.payment_method === method ) {
+		if ( ! data ) {
+			return; // The cart is not loaded yet: try again on the next change.
+		}
+		lastSent = method;
+		if ( data.payment_method === method ) {
 			return;
 		}
 

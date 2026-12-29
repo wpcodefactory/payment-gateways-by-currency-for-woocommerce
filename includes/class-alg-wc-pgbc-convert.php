@@ -127,6 +127,16 @@ class Alg_WC_PGBC_Convert {
 	public $paused = 0;
 
 	/**
+	 * first_available_gateway.
+	 *
+	 * `null` - not checked yet; `false` - no gateways, or it is being checked right now.
+	 *
+	 * @version 4.2.1
+	 * @since   4.2.1
+	 */
+	public $first_available_gateway = null;
+
+	/**
 	 * Constructor.
 	 *
 	 * @version 4.2.0
@@ -858,12 +868,9 @@ class Alg_WC_PGBC_Convert {
 
 		// Fallback #2: First available gateway
 		if ( in_array( 'first_available', $fallbacks ) ) {
-			if ( function_exists( 'WC' ) && isset( WC()->payment_gateways ) && is_callable( array( WC()->payment_gateways, 'get_available_payment_gateways' ) ) ) {
-				$available_payment_gateways = WC()->payment_gateways->get_available_payment_gateways();
-				$available_payment_gateways = ( is_array( $available_payment_gateways ) ? array_keys( $available_payment_gateways ) : false );
-				if ( ! empty( $available_payment_gateways ) ) {
-					return $available_payment_gateways[0];
-				}
+			$first_available_gateway = $this->get_first_available_gateway();
+			if ( false !== $first_available_gateway ) {
+				return $first_available_gateway;
 			}
 		}
 
@@ -880,6 +887,31 @@ class Alg_WC_PGBC_Convert {
 		// Nothing found
 		return false;
 
+	}
+
+	/**
+	 * get_first_available_gateway.
+	 *
+	 * Payment gateways check the cart and the currency to see if they are available, and this asks for the current gateway again: no gateway then.
+	 * The result is kept, so that all prices on a page are for the same gateway.
+	 *
+	 * @version 4.2.1
+	 * @since   4.2.1
+	 *
+	 * @return  string|false
+	 */
+	function get_first_available_gateway() {
+		if ( ! did_action( 'wp_loaded' ) || ! function_exists( 'WC' ) ) {
+			return false; // Too early: other plugins may not have added their gateways yet.
+		}
+		if ( null === $this->first_available_gateway ) {
+			$this->first_available_gateway = false;
+			$gateways = WC()->payment_gateways()->get_available_payment_gateways();
+			if ( ! empty( $gateways ) && is_array( $gateways ) ) {
+				$this->first_available_gateway = (string) key( $gateways );
+			}
+		}
+		return $this->first_available_gateway;
 	}
 
 	/**

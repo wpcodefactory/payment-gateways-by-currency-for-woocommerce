@@ -148,6 +148,7 @@ class Alg_WC_PGBC_Convert_Info_Frontend {
 		$gateway   = $converter->get_current_gateway();
 		if (
 			'yes' !== get_option( 'alg_wc_pgbc_convert_currency_charge_line', 'no' ) ||
+			'no' === get_option( 'alg_wc_pgbc_convert_currency_on_checkout', 'yes' ) || // "After checkout": the totals here are not converted yet.
 			! WC()->cart || WC()->cart->is_empty() || ! $converter->do_convert() || ! $converter->is_gateway_converted( $gateway ) ||
 			false === ( $rate = $converter->rates->get_gateway_rate( $gateway ) )
 		) {

@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: Payment Gateway Currency for WooCommerce 4.2.0\n"
+"Project-Id-Version: Payment Gateway Currency for WooCommerce 4.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/payment-gateways-by-currency-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T09:13:47+00:00\n"
+"POT-Creation-Date: 2026-12-29T17:37:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: payment-gateways-by-currency-for-woocommerce\n"
@@ -141,13 +141,13 @@ msgid "No data."
 msgstr ""
 
 #: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:35
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:204
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:205
 msgid "Cart product price"
 msgstr ""
 
 #: includes/class-alg-wc-pgbc-convert-info-frontend-positions.php:36
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:160
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:181
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:161
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:182
 msgid "Cart product subtotal"
 msgstr ""
 
@@ -238,21 +238,21 @@ msgid "Placeholders: %s."
 msgstr ""
 
 #. translators: %1$s: total in the shop currency. %2$s: total in the currency of the payment gateway. %3$s: rate, e.g. 1 USD = 0.92 EUR.
-#: includes/class-alg-wc-pgbc-convert-info-frontend.php:171
+#: includes/class-alg-wc-pgbc-convert-info-frontend.php:172
 #, php-format
 msgid "Your total of %1$s is charged as %2$s (%3$s)."
 msgstr ""
 
-#: includes/class-alg-wc-pgbc-convert-info-frontend.php:217
+#: includes/class-alg-wc-pgbc-convert-info-frontend.php:218
 msgid "Gateway"
 msgstr ""
 
-#: includes/class-alg-wc-pgbc-convert-info-frontend.php:217
+#: includes/class-alg-wc-pgbc-convert-info-frontend.php:218
 msgid "Price"
 msgstr ""
 
 #. translators: %1$s: old conversion rate. %2$s: new conversion rate.
-#: includes/class-alg-wc-pgbc-convert-prices.php:381
+#: includes/class-alg-wc-pgbc-convert-prices.php:386
 #, php-format
 msgid "Order recalculated. Old rate: %1$s. New rate: %2$s."
 msgstr ""
@@ -441,8 +441,8 @@ msgstr ""
 #: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:98
 #: includes/settings/class-alg-wc-pgbc-settings-convert-info-backend.php:107
 #: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:104
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:112
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:195
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:113
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:196
 msgid "Enable"
 msgstr ""
 
@@ -646,7 +646,7 @@ msgstr ""
 #: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:83
 #: includes/settings/class-alg-wc-pgbc-settings-convert-compatibility.php:149
 #: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:27
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:124
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:125
 msgid "General"
 msgstr ""
 
@@ -775,7 +775,7 @@ msgid "For \"Flat rate\" costs that are a percentage of the cart, e.g., [fee per
 msgstr ""
 
 #: includes/settings/class-alg-wc-pgbc-settings-convert-general.php:106
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:124
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:125
 msgid "Convert on"
 msgstr ""
 
@@ -1056,113 +1056,117 @@ msgstr ""
 msgid "Shows one line under the order total, e.g., \"Your total of $100.00 USD is charged as 92.00 EUR (1 USD = 0.92 EUR)\". For the classic checkout, and for the Cart and Checkout blocks."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:111
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:106
+msgid "Not shown if \"Convert on\" is set to \"After checkout\"."
+msgstr ""
+
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:112
 msgid "Frontend info"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:113
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:114
 msgid "This will display used conversion rate, etc. in cart, checkout, order details, etc. on frontend and in emails."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:114
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:115
 msgid "The Cart and Checkout blocks show only the original total line above."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:120
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:121
 msgid "Positions"
 msgstr ""
 
 #. translators: %s: option name.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:123
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:124
 #, php-format
 msgid "This is affected by the \"%s\" option."
 msgstr ""
 
 #. translators: %1$s: option name. %2$s: option name.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:126
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:127
 #, php-format
 msgid "Save changes after you add positions here - new options will be added to the \"%1$s\" and \"%2$s\" options below."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:127
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:139
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:221
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:128
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:140
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:222
 msgid "Templates"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:127
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:178
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:128
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:179
 msgid "Exceptions"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:141
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:142
 msgid "Select positions for which you want to set custom templates."
 msgstr ""
 
 #. translators: %1$s: section name. %2$s: option name.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:143
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:144
 #, php-format
 msgid "Save changes after you add positions here - new options will be added to the \"%1$s\" section and \"%2$s\" option below."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:144
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:163
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:218
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:145
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:164
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:219
 msgid "Custom Templates"
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:144
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:157
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:222
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:145
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:158
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:223
 msgid "Extra templates"
 msgstr ""
 
 #. translators: %s: position name.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:159
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:160
 #, php-format
 msgid "Some positions (e.g., \"%s\") will be shown on multiple pages. Here you can set different templates for selected pages. Please note that all positions are listed here, even those that are not displayed on the selected page."
 msgstr ""
 
 #. translators: %s: section name.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:162
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:163
 #, php-format
 msgid "Save changes after you add positions here - new settings fields will be added to the \"%s\" section below."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:164
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:182
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:165
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:183
 msgid "e.g., mini-cart"
 msgstr ""
 
 #. translators: %s: position name.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:180
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:181
 #, php-format
 msgid "Some positions (e.g., \"%s\") will be shown on multiple pages. Here you can exclude selected positions from selected pages. Please note that all positions are listed here, even those that are not displayed on the selected page."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:194
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:199
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:195
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:200
 msgid "WooCommerce Dynamic Pricing & Discounts"
 msgstr ""
 
 #. translators: %1$s: plugin link. %2$s: plugin author.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:197
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:198
 #, php-format
 msgid "Compatibility option for the %1$s (by %2$s) plugin."
 msgstr ""
 
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:201
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:202
 msgid "RightPress"
 msgstr ""
 
 #. translators: %s: option name.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:203
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:204
 #, php-format
 msgid "Disables \"%s\" display by the plugin."
 msgstr ""
 
 #. translators: %1$s: option name. %2$s: option name.
-#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:220
+#: includes/settings/class-alg-wc-pgbc-settings-convert-info.php:221
 #, php-format
 msgid "Select some \"%1$s\" (and optionally \"%2$s\") and save changes - new settings fields will be added here."
 msgstr ""
@@ -1367,7 +1371,7 @@ msgstr ""
 msgid "Check the box and save changes to reset."
 msgstr ""
 
-#: includes/settings/class-alg-wc-settings-pgbc.php:376
-#: includes/settings/class-alg-wc-settings-pgbc.php:391
+#: includes/settings/class-alg-wc-settings-pgbc.php:377
+#: includes/settings/class-alg-wc-settings-pgbc.php:392
 msgid "Your settings have been reset."
 msgstr ""
